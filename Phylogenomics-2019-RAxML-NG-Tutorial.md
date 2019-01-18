@@ -4,13 +4,27 @@
 - Check input data:
 ```
 cd /home/phylogenomics/workshop_materials/RAxML
-ll
+ls
+```
+you should see roughly the following:
+```
+5.phy   dna.map    multi199.part  multi5.fa   prim2.part  prim.part  prim.phy.raxml.log  prot140.phy  prot21.fa.ckp  prot21.fa.out   prot21.part  README.md   terrace.part
+bad.fa  fusob.phy  multi199.phy   multi5.map  prim.cons   prim.phy   prot140.part        prot21.fa    prot21.fa.log  prot21.fa.tree  rbcl.phy     terrace.fa
 ```
 
-
-- Check RAxML-NG:
+- Run RAxML-NG binary without parameters
 ```
 raxml-ng
+```
+this will show RAxML-NG version and short usage help:
+```
+RAxML-NG v. 0.8.0 BETA released on 11.01.2019 by The Exelixis Lab.
+[...]
+Usage: raxml-ng [OPTIONS]
+
+Commands (mutually exclusive):
+  --help                                     display help information
+[...]
 ```
 
 - It is always a good idea to run alignment sanity check before starting the actual analysis:
@@ -22,17 +36,32 @@ This alignment is clean, so you should see:
 ```
 Alignment can be successfully read by RAxML-NG.
 ```
-
+Run `--check` command again with `bad.fa` and examine error and warning messages.
 
 ## Exercise 1 : Lazy "all-in-one" analysis
 
 ```
-raxml-ng --all --msa prim.phy --model GTR+G --prefix A1 --seed 2
+raxml-ng --all --msa prim.phy --model GTR+G --prefix A1
 ```
 
 ## Exercise 2 : Tree search and bootstrapping
 
 ## Exercise 3 : Tree Likelihood evaluation
+The `--evaluate` command computes the likelihood of a fixed tree topology after re-optimizing all model parameters and branch lengths. We will use it to compare different evolutionary models:
+```
+raxml-ng --evaluate --msa prim.phy --tree A1.raxml.bestTree --model GTR+R --prefix E_GTRR
+raxml-ng --evaluate --msa prim.phy --tree A1.raxml.bestTree --model GTR+G --prefix E_GTRG
+```
+repeat the above command for `GTR`, `JC` and `JC+G` models, and check the log-likeihood scores:
+```
+grep "Final logLikelihood" E*.raxml.log
+```
+Which model yields the highest log-likelihood? Does it mean that this model should be preferred?
+
+```
+grep "AIC score" E*.raxml.log
+```
+Which model should be preferred according to information theoretical criteria (AIC/BIC/AICc)?
 
 ## Exercise 4 : Protein data and ModelTest-NG
 
@@ -53,7 +82,7 @@ raxml-ng --parse --msa fusob.phy --model GTR+G --prefix fusob
 ```
 
 ## Exercise 2: Fine-grained parallelization
-
+Use `--threads` option to re-run the same analysis with varying number of threads:
 ```
 raxml-ng -search -msa fusob.raxml.rba -tree rand{20} -seed 1 -threads 1 -prefix T1
 raxml-ng -search -msa fusob.raxml.rba -tree rand{20} -seed 1 -threads 2 -prefix T2
