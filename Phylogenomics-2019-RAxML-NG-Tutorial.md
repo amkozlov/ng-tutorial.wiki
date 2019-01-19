@@ -58,10 +58,11 @@ grep "Final logLikelihood" E*.raxml.log
 ```
 Which model yields the highest log-likelihood? Does it mean that this model should be preferred?
 
+Number of free parameters/overfitting -> AIC/BIC/AICc, lower is better.
 ```
 grep "AIC score" E*.raxml.log
 ```
-Which model should be preferred according to information theoretical criteria (AIC/BIC/AICc)?
+Which model should be preferred according to information theoretical criteria ?
 
 ## Exercise 4 : Protein data and ModelTest-NG
 
