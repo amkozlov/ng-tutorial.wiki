@@ -12,6 +12,7 @@ you should see roughly the following:
 bad.fa  fusob.phy  multi199.phy   multi5.map  prim.cons   prim.phy   prot140.part        prot21.fa    prot21.fa.log  prot21.fa.tree  rbcl.phy     terrace.fa
 ```
 
+
 - Run RAxML-NG binary without parameters
 ```
 raxml-ng
