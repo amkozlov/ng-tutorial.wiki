@@ -50,22 +50,31 @@ Examine result files:
 ll *.raxml.A1
 ```
 
+```
+raxml-ng --rfdist --tree A1.raxml.mlTrees --prefix RF6
+```
 
 ## Exercise 2 : Tree search and bootstrapping
+
+```
+raxml-ng --search1 --msa prim.phy --model GTR+G --prefix A1
+```
 
 ## Exercise 3 : Tree Likelihood evaluation
 The `--evaluate` command computes the likelihood of a fixed tree topology after re-optimizing all model parameters and branch lengths. We will use it to compare different evolutionary models:
 ```
-raxml-ng --evaluate --msa prim.phy --tree A1.raxml.bestTree --model GTR+R --prefix E_GTRR
 raxml-ng --evaluate --msa prim.phy --tree A1.raxml.bestTree --model GTR+G --prefix E_GTRG
 ```
-repeat the above command for `GTR`, `JC` and `JC+G` models, and check the log-likeihood scores:
+Repeat the above command for `GTR+R4`, `GTR`, `JC` and `JC+G` models. a
+Check the log-likeihood scores:
 ```
 grep "Final logLikelihood" E*.raxml.log
 ```
 Which model yields the highest log-likelihood? Does it mean that this model should be preferred?
 
-Number of free parameters/overfitting -> AIC/BIC/AICc, lower is better.
+Parameter-rich models are more prone to overfitting the data. Thus, special criteria have been developed to compare models with different number of free parameters. In phylogenetics, [AIC/AICc](https://en.wikipedia.org/wiki/Akaike_information_criterion) and [BIC](https://en.wikipedia.org/wiki/Bayesian_information_criterion) are most commonly used.
+
+Let's check AIC/BIC scores for our runs (lower values are better):
 ```
 grep "AIC score" E*.raxml.log
 ```
