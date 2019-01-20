@@ -41,9 +41,15 @@ Run `--check` command again with `bad.fa` and examine error and warning messages
 
 ## Exercise 1 : Lazy "all-in-one" analysis
 
+First, let's run ML tree search and 
 ```
 raxml-ng --all --msa prim.phy --model GTR+G --prefix A1
 ```
+Examine result files:
+```
+ll *.raxml.A1
+```
+
 
 ## Exercise 2 : Tree search and bootstrapping
 
@@ -71,17 +77,26 @@ Which model should be preferred according to information theoretical criteria ?
 
 ## Exercise 6 : RAxML-NG Web Server
 
-Please open https://raxml-ng.vital-it.ch/.
+Vital-IT/SIB kindly developed and maintain the RAxML-NG web server available here:
 
-If you have time, please feel free to re-run Exercises 1 - 5 on the web server.
+https://raxml-ng.vital-it.ch/
+
+No registration or payment required. However, allocated computational resources are limited, so it is not a good option for large datasets. 
+   
+If you have time, please feel free to play around with the web server (e.g., re-run Exercises 1 - 5).
 
 # Parallelization and Analyzing Large Datasets
 
 ## Exercise 1 : Alignment compression
 
+Before analyzing a large dataset, it is highly recommended to convert alignment into RAxML binary format (RBA) using the `--parse` command: 
 ```
 raxml-ng --parse --msa fusob.phy --model GTR+G --prefix fusob
 ```
+Doing this pre-processing step has two advantages:
+- binary alignments are faster to load than PHYLIP/FASTA
+- you will get estimated memory requirements and the recommended number of threads for
+this dataset
 
 ## Exercise 2: Fine-grained parallelization
 Use `--threads` option to re-run the same analysis with varying number of threads:
