@@ -39,25 +39,34 @@ Alignment can be successfully read by RAxML-NG.
 ```
 Run `--check` command again with `bad.fa` and examine error and warning messages.
 
-## Exercise 1 : Lazy "all-in-one" analysis
+## Exercise 1 : Tree search
 
-First, let's run ML tree search and 
+```
+raxml-ng --search --msa prim.phy --model GTR+G --prefix S1
+```
+
+```
+raxml-ng --rfdist --tree S1.raxml.mlTrees --prefix RF1
+```
+
+```
+raxml-ng --search1 --msa prim.phy --model GTR+G --prefix S2
+```
+
+## Exercise 2 : Bootstrapping
+
+```
+raxml-ng --bootstrap --msa prim.phy --model GTR+G --prefix B1
+```
+
+### Lazy "all-in-one" analysis
+
 ```
 raxml-ng --all --msa prim.phy --model GTR+G --prefix A1
 ```
 Examine result files:
 ```
-ll *.raxml.A1
-```
-
-```
-raxml-ng --rfdist --tree A1.raxml.mlTrees --prefix RF6
-```
-
-## Exercise 2 : Tree search and bootstrapping
-
-```
-raxml-ng --search1 --msa prim.phy --model GTR+G --prefix A1
+ll A1.raxml.*
 ```
 
 ## Exercise 3 : Tree Likelihood evaluation
@@ -94,9 +103,9 @@ No registration or payment required. However, allocated computational resources 
    
 If you have time, please feel free to play around with the web server (e.g., re-run Exercises 1 - 5).
 
-# Parallelization and Analyzing Large Datasets
+# Analyzing Large Datasets / Parallelization
 
-## Exercise 1 : Alignment compression
+## Exercise 7: Alignment compression
 
 Before analyzing a large dataset, it is highly recommended to convert alignment into RAxML binary format (RBA) using the `--parse` command: 
 ```
@@ -107,13 +116,12 @@ Doing this pre-processing step has two advantages:
 - you will get estimated memory requirements and the recommended number of threads for
 this dataset
 
-## Exercise 2: Fine-grained parallelization
+## Exercise 8: Fine-grained parallelization
 Use `--threads` option to re-run the same analysis with varying number of threads:
 ```
-raxml-ng -search -msa fusob.raxml.rba -tree rand{20} -seed 1 -threads 1 -prefix T1
-raxml-ng -search -msa fusob.raxml.rba -tree rand{20} -seed 1 -threads 2 -prefix T2
-raxml-ng -search -msa fusob.raxml.rba -tree rand{20} -seed 1 -threads 4 -prefix T4
-raxml-ng -search -msa fusob.raxml.rba -tree rand{20} -seed 1 -threads 8 -prefix T8
+raxml-ng -search -msa fusob.raxml.rba -tree rand{10} -seed 1 -threads 1 -prefix T1
+raxml-ng -search -msa fusob.raxml.rba -tree rand{10} -seed 1 -threads 2 -prefix T2
+raxml-ng -search -msa fusob.raxml.rba -tree rand{10} -seed 1 -threads 4 -prefix T4
 ```
 Compare the runtimes:
 ```
@@ -121,10 +129,10 @@ grep "Elapsed time:" T*.raxml.log
 ```
 Which number of threads yields the lowest runtime? Which number of threads is "optimal"?
 
-## Exercise 3 : Coarse-grained parallelization
+## Exercise 9: Coarse-grained parallelization
 Alternatively, we can parallelize across starting trees by running multiple RAxML-NG instances simultaneously:
 ```
-for i in {1..4}; do (raxml-ng -msa fusob.raxml.rba -tree rand{5} -seed $i -threads 1 -prefix CT$i >CTlog$i &); done
+for i in {1..2}; do (raxml-ng -msa fusob.raxml.rba -tree rand{5} -seed $i -threads 1 -prefix CT$i >CTlog$i &); done
 ```
 This will start 4 RAxML-NG instances, each doing 5 independent tree searches on 1 CPU core. RAxML-NG will run in background, so use `htop` to monitor progress (look at per-core CPU load!).
 
@@ -140,10 +148,12 @@ grep "Final LogLikelihood" CT*.raxml.log | sort -k 3
 ```
 Does it differ topologically from the best-scoring tree we obtained in Exercise 2? Do the likelihood scores differ? Why?
 
-## Exercise 4 : ParGenes
+## Exercise 10: ParGenes
 
 
 
 # Advanced topics
 
-## Constrained tree search
+## Exercise 11: Constrained tree search
+
+## Exercise 12: Multistate/morphological data
