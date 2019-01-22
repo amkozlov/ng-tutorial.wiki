@@ -40,24 +40,26 @@ Alignment can be successfully read by RAxML-NG.
 Run `--check` command again with `bad.fa` and examine error and warning messages.
 
 ## Exercise 1 : Tree search
-
+Infer ML tree with default parameters:
 ```
-raxml-ng --search --msa prim.phy --model GTR+G --prefix S1
+raxml-ng --msa prim.phy --model GTR+G --prefix S1
 ```
-
+Check Robinson-Foulds (RF) distances between trees:
 ```
 raxml-ng --rfdist --tree S1.raxml.mlTrees --prefix RF1
 ```
 
-```
-raxml-ng --search1 --msa prim.phy --model GTR+G --prefix S2
-```
-
 ## Exercise 2 : Bootstrapping
 
+Infer bootstrap replicate trees:
 ```
 raxml-ng --bootstrap --msa prim.phy --model GTR+G --prefix B1
 ```
+Map bootstrap support values to the best ML trees:
+```
+raxml-ng --support --tree S1.raxml.bestTree --bs-trees B1.raxml.bootstraps --prefix B2 
+```
+Open `B2.raxml.support` in the tree viewer of your choice.
 
 ### Lazy "all-in-one" analysis
 
@@ -69,13 +71,14 @@ Examine result files:
 ll A1.raxml.*
 ```
 
-## Exercise 3 : Tree Likelihood evaluation
+## Exercise 3 : Tree likelihood evaluation
 The `--evaluate` command computes the likelihood of a fixed tree topology after re-optimizing all model parameters and branch lengths. We will use it to compare different evolutionary models:
 ```
 raxml-ng --evaluate --msa prim.phy --tree A1.raxml.bestTree --model GTR+G --prefix E_GTRG
 ```
-Repeat the above command for `GTR+R4`, `GTR`, `JC` and `JC+G` models. a
-Check the log-likeihood scores:
+Repeat the above command for `GTR+R4`, `GTR`, `JC` and `JC+G` models. Don't forget to change the `--prefix`!
+
+Check the log-likelihood scores:
 ```
 grep "Final logLikelihood" E*.raxml.log
 ```
@@ -89,9 +92,29 @@ grep "AIC score" E*.raxml.log
 ```
 Which model should be preferred according to information theoretical criteria ?
 
-## Exercise 4 : Protein data and ModelTest-NG
+## Exercise 4 : Partitioned models
 
-## Exercise 5 : Partitioned models
+```
+cat prim2.part 
+```
+```
+GTR+G+FO, NADH4=1-504/3,2-504/3
+JC+I, tRNA=505-656
+GTR+R4+FC, NADH5=657-898
+HKY, NADH4p3=3-504/3
+```
+
+
+## Exercise 5 : Protein data and ModelTest-NG
+1. Check online help 
+```
+modeltest-ng --help
+```
+2. 
+```
+modeltest-ng -i prot21.fa -d aa
+```
+3. Run tree inference with the best-scoring model.
 
 ## Exercise 6 : RAxML-NG Web Server
 
