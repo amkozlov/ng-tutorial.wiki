@@ -111,7 +111,7 @@ raxml-ng --evaluate --msa prim.phy --tree S1.raxml.bestTree --model GTR+G --pref
 
 2. Check the log-likelihood scores:
 ```
-grep "Final logLikelihood" E*.raxml.log
+grep "Final LogLikelihood:" E*.raxml.log
 ```
 Which model yields the highest log-likelihood? Does it mean that this model should be preferred?
 
