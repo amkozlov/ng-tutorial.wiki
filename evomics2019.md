@@ -4,7 +4,7 @@
 
 1. Check input data:
 ```
-cd /home/phylogenomics/workshop_materials/RAxML
+cd /home/phylogenomics/workshop_materials/ng-tutorial/
 ls
 ```
 you should see roughly the following:
@@ -44,9 +44,42 @@ Alignment can be successfully read by RAxML-NG.
 ```
 raxml-ng --msa prim.phy --model GTR+G --prefix S1
 ```
+Check log-likelihoods for all 20 resulting trees:
+```
+grep "logLikelihood:" S1.raxml.log
+```
+Result:
+```
+[00:00:00] ML tree search #1, logLikelihood: -5708.961164
+[00:00:01] ML tree search #2, logLikelihood: -5709.001321
+[00:00:02] ML tree search #3, logLikelihood: -5708.928444
+[00:00:03] ML tree search #4, logLikelihood: -5708.958315
+[00:00:03] ML tree search #5, logLikelihood: -5708.932260
+[00:00:04] ML tree search #6, logLikelihood: -5708.941449
+[00:00:05] ML tree search #7, logLikelihood: -5708.959505
+[00:00:05] ML tree search #8, logLikelihood: -5708.951658
+[00:00:06] ML tree search #9, logLikelihood: -5709.022061
+[00:00:07] ML tree search #10, logLikelihood: -5708.926872
+[00:00:08] ML tree search #11, logLikelihood: -5709.016549
+[00:00:08] ML tree search #12, logLikelihood: -5709.022648
+[00:00:09] ML tree search #13, logLikelihood: -5709.009746
+[00:00:10] ML tree search #14, logLikelihood: -5709.012081
+[00:00:10] ML tree search #15, logLikelihood: -5709.017948
+[00:00:11] ML tree search #16, logLikelihood: -5709.017067
+[00:00:11] ML tree search #17, logLikelihood: -5709.030238
+[00:00:12] ML tree search #18, logLikelihood: -5709.014300
+[00:00:13] ML tree search #19, logLikelihood: -5709.018029
+[00:00:13] ML tree search #20, logLikelihood: -5709.017251
+```
 2. Check topological distances between trees (so-called Robinson-Foulds or RF distance):
 ```
 raxml-ng --rfdist --tree S1.raxml.mlTrees --prefix RF1
+```
+Result:
+```
+Average absolute RF distance in this tree set: 0.000000
+Average relative RF distance in this tree set: 0.000000
+Number of unique topologies in this tree set: 1
 ```
 3*. Repeat steps 1 and 2 for `fusob.phy`.
 
@@ -126,13 +159,13 @@ raxml-ng --msa prim.phy --model prim2.part --prefix S2
 
 Likelihoods:
 ```
-grep "Final logLikelihood" S{1,2}.raxml.log
+grep "Final logLikelihood" S{1,5}.raxml.log
 ```
 
 RF distances:
 ```
-cat S1.raxml.bestTree S2.raxml.bestTree > S1S2.trees 
-raxml-ng --rfdist --tree S1S2.trees --prefix RF2
+cat S1.raxml.bestTree S5.raxml.bestTree > S1S5.trees 
+raxml-ng --rfdist --tree S1S5.trees --prefix RF5
 ```
 
 ## Exercise 6 : RAxML-NG Web Server
