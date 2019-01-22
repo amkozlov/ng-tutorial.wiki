@@ -1,4 +1,5 @@
-# Basics
+# Lab1: RAxML-NG Basics
+
 ## Exercise 0 : Getting ready
 
 1. Check input data:
@@ -144,7 +145,8 @@ No registration or payment required. However, allocated computational resources 
    
 If you have time, please feel free to play around with the web server (e.g., re-run Exercises 1 - 5).
 
-# Analyzing Large Datasets / Parallelization
+
+# Lab2: RAxML-NG Parallelization / Analyzing Large Datasets
 
 ## Exercise 7: Alignment compression
 
