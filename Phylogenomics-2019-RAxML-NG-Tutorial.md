@@ -1,7 +1,7 @@
 # Basics
 ## Exercise 0 : Getting ready
 
-- Check input data:
+1. Check input data:
 ```
 cd /home/phylogenomics/workshop_materials/RAxML
 ls
@@ -12,8 +12,7 @@ you should see roughly the following:
 bad.fa  fusob.phy  multi199.phy   multi5.map  prim.cons   prim.phy   prot140.part        prot21.fa    prot21.fa.log  prot21.fa.tree  rbcl.phy     terrace.fa
 ```
 
-
-- Run RAxML-NG binary without parameters
+2. Run RAxML-NG binary without parameters
 ```
 raxml-ng
 ```
@@ -28,7 +27,7 @@ Commands (mutually exclusive):
 [...]
 ```
 
-- It is always a good idea to run alignment sanity check before starting the actual analysis:
+3. It is always a good idea to run alignment sanity check before starting the actual analysis:
 
 ```
 raxml-ng --check --msa prim.phy --model GTR+G
@@ -37,48 +36,46 @@ This alignment is clean, so you should see:
 ```
 Alignment can be successfully read by RAxML-NG.
 ```
-Run `--check` command again with `bad.fa` and examine error and warning messages.
+4*. Run `--check` command again with `bad.fa` and examine error and warning messages.
 
 ## Exercise 1 : Tree search
-Infer ML tree with default parameters:
+1. Infer ML tree with default parameters (10 random + 10 parsimony starting trees):
 ```
 raxml-ng --msa prim.phy --model GTR+G --prefix S1
 ```
-Check Robinson-Foulds (RF) distances between trees:
+2. Check topological distances between trees (so-called Robinson-Foulds or RF distance):
 ```
 raxml-ng --rfdist --tree S1.raxml.mlTrees --prefix RF1
 ```
+3*. Repeat steps 1 and 2 for `fusob.phy`.
 
 ## Exercise 2 : Bootstrapping
 
-Infer bootstrap replicate trees:
+1. Infer bootstrap replicate trees:
 ```
 raxml-ng --bootstrap --msa prim.phy --model GTR+G --prefix B1
 ```
-Map bootstrap support values to the best ML trees:
+2. Map bootstrap support values to the best ML trees:
 ```
 raxml-ng --support --tree S1.raxml.bestTree --bs-trees B1.raxml.bootstraps --prefix B2 
 ```
-Open `B2.raxml.support` in the tree viewer of your choice.
+3. Open `B2.raxml.support` in the tree viewer of your choice.
 
 ### Lazy "all-in-one" analysis
-
+ML tree search, bootstrapping and branch support mapping can be performed with a single `raxml-ng --all` invocation: 
 ```
 raxml-ng --all --msa prim.phy --model GTR+G --prefix A1
 ```
-Examine result files:
-```
-ll A1.raxml.*
-```
+However, this is not always possible/efficient for large datasets!
 
 ## Exercise 3 : Tree likelihood evaluation
 The `--evaluate` command computes the likelihood of a fixed tree topology after re-optimizing all model parameters and branch lengths. We will use it to compare different evolutionary models:
 ```
-raxml-ng --evaluate --msa prim.phy --tree A1.raxml.bestTree --model GTR+G --prefix E_GTRG
+raxml-ng --evaluate --msa prim.phy --tree S1.raxml.bestTree --model GTR+G --prefix E_GTRG
 ```
-Repeat the above command for `GTR+R4`, `GTR`, `JC` and `JC+G` models. Don't forget to change the `--prefix`!
+1. Repeat the above command for `GTR+R4`, `GTR`, `JC` and `JC+G` models. Don't forget to change the `--prefix`!
 
-Check the log-likelihood scores:
+2. Check the log-likelihood scores:
 ```
 grep "Final logLikelihood" E*.raxml.log
 ```
@@ -86,13 +83,26 @@ Which model yields the highest log-likelihood? Does it mean that this model shou
 
 Parameter-rich models are more prone to overfitting the data. Thus, special criteria have been developed to compare models with different number of free parameters. In phylogenetics, [AIC/AICc](https://en.wikipedia.org/wiki/Akaike_information_criterion) and [BIC](https://en.wikipedia.org/wiki/Bayesian_information_criterion) are most commonly used.
 
-Let's check AIC/BIC scores for our runs (lower values are better):
+3. Check AIC/BIC scores for our runs (lower values are better):
 ```
 grep "AIC score" E*.raxml.log
 ```
 Which model should be preferred according to information theoretical criteria ?
 
-## Exercise 4 : Partitioned models
+## Exercise 4: Protein data and ModelTest-NG
+1. Check online help 
+```
+modeltest-ng --help
+```
+2. `prot21.fa` 
+```
+modeltest-ng -i prot21.fa -d aa
+```
+3. Run tree inference with the best-scoring model.
+
+4A. Re-run ModelTest-NG including the `LG4M` and `LG4X` models which are not tested by default. 
+
+## Exercise 5 : Partitioned models
 
 ```
 cat prim2.part 
@@ -103,18 +113,7 @@ JC+I, tRNA=505-656
 GTR+R4+FC, NADH5=657-898
 HKY, NADH4p3=3-504/3
 ```
-
-
-## Exercise 5 : Protein data and ModelTest-NG
-1. Check online help 
-```
-modeltest-ng --help
-```
-2. 
-```
-modeltest-ng -i prot21.fa -d aa
-```
-3. Run tree inference with the best-scoring model.
+1. Re-run tree inference using a partitioned model.  Does it
 
 ## Exercise 6 : RAxML-NG Web Server
 
@@ -153,15 +152,16 @@ grep "Elapsed time:" T*.raxml.log
 Which number of threads yields the lowest runtime? Which number of threads is "optimal"?
 
 ## Exercise 9: Coarse-grained parallelization
+
 Alternatively, we can parallelize across starting trees by running multiple RAxML-NG instances simultaneously:
 ```
 for i in {1..2}; do (raxml-ng -msa fusob.raxml.rba -tree rand{5} -seed $i -threads 1 -prefix CT$i >CTlog$i &); done
 ```
-This will start 4 RAxML-NG instances, each doing 5 independent tree searches on 1 CPU core. RAxML-NG will run in background, so use `htop` to monitor progress (look at per-core CPU load!).
+This will start 2 RAxML-NG instances, each doing 5 independent tree searches on 1 CPU core. RAxML-NG will run in background, so use `htop` to monitor progress (look at per-core CPU load!).
 
 Once all searches have finished, check the runtimes and compare them to fine-grained parallelization with 4 threads:
 ```
-grep "Elapsed time:" CT*.raxml.log T4.raxml.log
+grep "Elapsed time:" CT*.raxml.log T*.raxml.log
 ```
 Is it worth to use coarse-grained parallelization on this dataset?
 
