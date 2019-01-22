@@ -154,18 +154,18 @@ HKY, NADH4p3=3-504/3
 ```
 1. Re-run tree inference for `prim.phy` using partitioned model in `prim2.part`. Compare the results (log-likelihood and tree topology) to the Exercise 1. 
 ```
-raxml-ng --msa prim.phy --model prim2.part --prefix S2
+raxml-ng --msa prim.phy --model prim2.part --prefix P1
 ```
 
 Likelihoods:
 ```
-grep "Final logLikelihood" S{1,5}.raxml.log
+grep "Final LogLikelihood:" {S,P}1.raxml.log
 ```
 
 RF distances:
 ```
-cat S1.raxml.bestTree S5.raxml.bestTree > S1S5.trees 
-raxml-ng --rfdist --tree S1S5.trees --prefix RF5
+cat S1.raxml.bestTree P1.raxml.bestTree > S1P1.trees 
+raxml-ng --rfdist --tree S1P1.trees --prefix RF5
 ```
 
 ## Exercise 6 : RAxML-NG Web Server
