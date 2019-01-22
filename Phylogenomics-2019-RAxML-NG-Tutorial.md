@@ -68,7 +68,7 @@ raxml-ng --all --msa prim.phy --model GTR+G --prefix A1
 ```
 However, this is not always possible/efficient for large datasets!
 
-## Exercise 3 : Tree likelihood evaluation
+## Exercise 3: Tree likelihood evaluation
 The `--evaluate` command computes the likelihood of a fixed tree topology after re-optimizing all model parameters and branch lengths. We will use it to compare different evolutionary models:
 ```
 raxml-ng --evaluate --msa prim.phy --tree S1.raxml.bestTree --model GTR+G --prefix E_GTRG
@@ -94,16 +94,21 @@ Which model should be preferred according to information theoretical criteria ?
 ```
 modeltest-ng --help
 ```
-2. `prot21.fa` 
+Important options are:
+- `-i ALIGNMENT`
+- `-d DATATYPE`, where `DATATYPE` is `nt` (default) or `aa`
+
+2. Run model selection for `prot21.fa` (protein alignment): 
 ```
 modeltest-ng -i prot21.fa -d aa
 ```
-3. Run tree inference with the best-scoring model.
+3. Run tree inference with the best-scoring model determined by ModelTest-NG.
 
 4A. Re-run ModelTest-NG including the `LG4M` and `LG4X` models which are not tested by default. 
 
-## Exercise 5 : Partitioned models
+## Exercise 5: Partitioned models
 
+Partitioned model is defined in a file, e.g. `--model prim2.part`.
 ```
 cat prim2.part 
 ```
@@ -113,7 +118,21 @@ JC+I, tRNA=505-656
 GTR+R4+FC, NADH5=657-898
 HKY, NADH4p3=3-504/3
 ```
-1. Re-run tree inference using a partitioned model.  Does it
+1. Re-run tree inference for `prim.phy` using partitioned model in `prim2.part`. Compare the results (log-likelihood and tree topology) to the Exercise 1. 
+```
+raxml-ng --msa prim.phy --model prim2.part --prefix S2
+```
+
+Likelihoods:
+```
+grep "Final logLikelihood" S{1,2}.raxml.log
+```
+
+RF distances:
+```
+cat S1.raxml.bestTree S2.raxml.bestTree > S1S2.trees 
+raxml-ng --rfdist --tree S1S2.trees --prefix RF2
+```
 
 ## Exercise 6 : RAxML-NG Web Server
 
