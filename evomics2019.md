@@ -213,7 +213,7 @@ for i in {1..2}; do (raxml-ng -msa fusob.raxml.rba -tree rand{5} -seed $i -threa
 ```
 This will start 2 RAxML-NG instances, each doing 5 independent tree searches on 1 CPU core. RAxML-NG will run in background, so use `htop` to monitor progress (look at per-core CPU load!).
 
-Once all searches have finished, check the runtimes and compare them to fine-grained parallelization with 4 threads:
+Once all searches have finished, check the runtimes and compare them to fine-grained parallelization with 2 threads:
 ```
 grep "Elapsed time:" CT*.raxml.log T*.raxml.log
 ```
@@ -226,6 +226,9 @@ grep "Final LogLikelihood" CT*.raxml.log | sort -k 3
 Does it differ topologically from the best-scoring tree we obtained in Exercise 2? Do the likelihood scores differ? Why?
 
 ## Exercise 10: ParGenes
+```
+python ~/software/ParGenes/pargenes/pargenes.py  --help
+```
 
 
 
