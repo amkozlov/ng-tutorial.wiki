@@ -226,10 +226,24 @@ grep "Final LogLikelihood" CT*.raxml.log | sort -k 3
 Does it differ topologically from the best-scoring tree we obtained in Exercise 2? Do the likelihood scores differ? Why?
 
 ## Exercise 10: ParGenes
+
+0. Check ParGenes options 
 ```
 python ~/software/ParGenes/pargenes/pargenes.py  --help
 ```
+1. Analyze all alignments in the  `~/software/ParGenes/examples/data/small/fasta_files/` folder () using default ParGenes settings
 
+```
+python ~/software/ParGenes/pargenes/pargenes.py  -a ~/software/ParGenes/examples/data/small/fasta_files/  -o parout -c 2 -m --scheduler openmp
+```
+
+2*. Run model testing and tree inference from 1 parsimony + 5 random starting trees for the `prot21.fa` alignment.
+
+```
+python ~/software/ParGenes/pargenes/pargenes.py  -a ~/workshop_materials/ng-tutorial/ --msa-filter msa_filter -o parout2 -c 2 -m --scheduler openmp -d aa -s 5 -p 1
+```
+
+3. Examine the results from both runs
 
 
 # Advanced topics
