@@ -40,11 +40,12 @@ Alignment can be successfully read by RAxML-NG.
 4*. Run `--check` command again with `bad.fa` and examine error and warning messages.
 
 ## Exercise 1 : Tree search
+
 1. Infer ML tree with default parameters (10 random + 10 parsimony starting trees):
 ```
 raxml-ng --msa prim.phy --model GTR+G --prefix S1
 ```
-Check log-likelihoods for all 20 resulting trees:
+2. Check log-likelihoods for all 20 resulting trees:
 ```
 grep "logLikelihood:" S1.raxml.log
 ```
@@ -71,7 +72,7 @@ Result:
 [00:00:13] ML tree search #19, logLikelihood: -5709.018029
 [00:00:13] ML tree search #20, logLikelihood: -5709.017251
 ```
-2. Check topological distances between trees (so-called Robinson-Foulds or RF distance):
+3. Check topological distances between trees (so-called Robinson-Foulds or RF distance):
 ```
 raxml-ng --rfdist --tree S1.raxml.mlTrees --prefix RF1
 ```
@@ -81,7 +82,33 @@ Average absolute RF distance in this tree set: 0.000000
 Average relative RF distance in this tree set: 0.000000
 Number of unique topologies in this tree set: 1
 ```
-3*. Repeat steps 1 and 2 for `fusob.phy`.
+4*. Repeat steps 1 and 2 for `fusob.phy`.
+```
+raxml-ng --msa fusob.phy --model GTR+G --prefix S2
+```
+```
+grep "logLikelihood:" S2.raxml.log
+```
+````
+[00:00:07] ML tree search #1, logLikelihood: -9974.666846
+[00:00:13] ML tree search #2, logLikelihood: -9974.669424
+[00:00:20] ML tree search #3, logLikelihood: -9974.673880
+[00:00:25] ML tree search #4, logLikelihood: -9980.602445
+[00:00:30] ML tree search #5, logLikelihood: -9974.670042
+[00:00:36] ML tree search #6, logLikelihood: -9980.601596
+```
+
+```
+raxml-ng --rfdist --tree S2.raxml.mlTrees --prefix RF2
+```
+```
+Reading input trees from file: S2.raxml.mlTrees
+Loaded 6 trees with 38 taxa.
+
+Average absolute RF distance in this tree set: 4.266667
+Average relative RF distance in this tree set: 0.060952
+Number of unique topologies in this tree set: 2
+```
 
 ## Exercise 2 : Bootstrapping
 
@@ -94,6 +121,8 @@ raxml-ng --bootstrap --msa prim.phy --model GTR+G --prefix B1
 raxml-ng --support --tree S1.raxml.bestTree --bs-trees B1.raxml.bootstraps --prefix B2 
 ```
 3. Open `B2.raxml.support` in the tree viewer of your choice.
+
+4*. Repeat bootstrapping using a fixed number of replicates (100). Did this changed the support values?
 
 ### Lazy "all-in-one" analysis
 ML tree search, bootstrapping and branch support mapping can be performed with a single `raxml-ng --all` invocation: 
@@ -123,6 +152,27 @@ grep "AIC score" E*.raxml.log
 ```
 Which model should be preferred according to information theoretical criteria ?
 
+Results:
+```
+grep "Final LogLikelihood:" E*.raxml.log
+
+E_GTR.raxml.log:Final LogLikelihood: -5934.159081
+E_GTRG.raxml.log:Final LogLikelihood: -5709.005399
+E_GTRR.raxml.log:Final LogLikelihood: -5706.012286
+E_JC.raxml.log:Final LogLikelihood: -6424.203377
+E_JCG.raxml.log:Final LogLikelihood: -6272.469065
+```
+
+```
+$ grep "AIC score" E*.raxml.log
+
+E_GTR.raxml.log:AIC score: 11926.318162 / AICc score: 11928.322770 / BIC score: 12065.523094
+E_GTRG.raxml.log:AIC score: 11478.010798 / AICc score: 11480.156127 / BIC score: 11622.015900
+E_GTRR.raxml.log:AIC score: 11482.024572 / AICc score: 11484.948006 / BIC score: 11650.030524
+E_JC.raxml.log:AIC score: 12890.406755 / AICc score: 12891.461549 / BIC score: 12991.210326
+E_JCG.raxml.log:AIC score: 12588.938129 / AICc score: 12590.094701 / BIC score: 12694.541871
+```
+
 ## Exercise 4: Protein data and ModelTest-NG
 1. Check online help 
 ```
@@ -138,7 +188,24 @@ modeltest-ng -i prot21.fa -d aa
 ```
 3. Run tree inference with the best-scoring model determined by ModelTest-NG.
 
-4A. Re-run ModelTest-NG including the `LG4M` and `LG4X` models which are not tested by default. 
+4*. Re-run ModelTest-NG including the `LG4M` and `LG4X` models which are not tested by default. 
+
+Results:
+```
+modeltest-ng -i prot21.fa -d aa
+
+Partition 1/1:
+                         Model         Score        Weight
+----------------------------------------------------------
+       BIC               LG+G4     6005.4554        0.5062
+       AIC             LG+I+G4     5893.6825        0.7923
+      AICc               LG+G4     5941.3599        0.5402
+```
+```
+$ raxml-ng --msa prot21.fa --model LG+G4 --prefix S6
+
+Final LogLikelihood: -2872.979205```
+
 
 ## Exercise 5: Partitioned models
 
@@ -152,7 +219,8 @@ JC+I, tRNA=505-656
 GTR+R4+FC, NADH5=657-898
 HKY, NADH4p3=3-504/3
 ```
-1. Re-run tree inference for `prim.phy` using partitioned model in `prim2.part`. Compare the results (log-likelihood and tree topology) to the Exercise 1. 
+1. Re-run tree inference for `prim.phy` using partitioned model in `prim2.part`. 
+2. Compare the results (log-likelihood and tree topology) to the Exercise 1. 
 ```
 raxml-ng --msa prim.phy --model prim2.part --prefix P1
 ```
@@ -161,11 +229,23 @@ Likelihoods:
 ```
 grep "Final LogLikelihood:" {S,P}1.raxml.log
 ```
+```
+S1.raxml.log:Final LogLikelihood: -5708.926872
+P1.raxml.log:Final LogLikelihood: -5673.806570
+```
 
 RF distances:
 ```
 cat S1.raxml.bestTree P1.raxml.bestTree > S1P1.trees 
 raxml-ng --rfdist --tree S1P1.trees --prefix RF5
+```
+```
+Reading input trees from file: S1P1.trees
+Loaded 2 trees with 12 taxa.
+
+Average absolute RF distance in this tree set: 0.000000
+Average relative RF distance in this tree set: 0.000000
+Number of unique topologies in this tree set: 1
 ```
 
 ## Exercise 6 : RAxML-NG Web Server
@@ -183,48 +263,83 @@ If you have time, please feel free to play around with the web server (e.g., re-
 
 ## Exercise 7: Alignment compression
 
-Before analyzing a large dataset, it is highly recommended to convert alignment into RAxML binary format (RBA) using the `--parse` command: 
-```
-raxml-ng --parse --msa fusob.phy --model GTR+G --prefix fusob
-```
-Doing this pre-processing step has two advantages:
+Before analyzing a large dataset, it is highly recommended to convert alignment into RAxML binary format (RBA) using the `--parse` command. Doing this pre-processing step has two advantages:
 - binary alignments are faster to load than PHYLIP/FASTA
 - you will get estimated memory requirements and the recommended number of threads for
 this dataset
 
+1, 1. Compress alignment file `fusob.phy`
+```
+raxml-ng --parse --msa fusob.phy --model GTR+G --prefix fusob
+```
+```
+Partition 0: noname
+Model: GTR+FO+G4m
+Alignment sites / patterns: 1602 / 635
+Gaps: 10.13 %
+Invariant sites: 9.61 %
+
+NOTE: Binary MSA file created: fusob.raxml.rba
+
+* Estimated memory requirements                : 6 MB
+
+* Recommended number of threads / MPI processes: 3
+```
+
+2*. Explore how resource estimates change depending on the selected `--model` (e.g., `GTR`, `GTR+R8`)
+
 ## Exercise 8: Fine-grained parallelization
-Use `--threads` option to re-run the same analysis with varying number of threads:
+1. Use `--threads` option to re-run the same analysis with varying number of threads:
 ```
 raxml-ng -search -msa fusob.raxml.rba -tree rand{10} -seed 1 -threads 1 -prefix T1
 raxml-ng -search -msa fusob.raxml.rba -tree rand{10} -seed 1 -threads 2 -prefix T2
-raxml-ng -search -msa fusob.raxml.rba -tree rand{10} -seed 1 -threads 4 -prefix T4
 ```
-Compare the runtimes:
+2. Compare runtimes. Which number of threads yields the lowest runtime? Which number of threads is “optimal”?
 ```
 grep "Elapsed time:" T*.raxml.log
 ```
-Which number of threads yields the lowest runtime? Which number of threads is "optimal"?
+```
+T1.raxml.log:Elapsed time: 68.191 seconds
+T2.raxml.log:Elapsed time: 48.026 seconds
+```
+
+3*. Try to oversubscribe CPU cores by using 3 or 4 threads. What do you observe? 
+```
+  parallelization: PTHREADS (3 threads), thread pinning: OFF
+
+[00:00:00 -18709.360432] Initial branch length optimization
+[00:00:30 -16006.630258] Model parameter optimization (eps = 10.000000)
+[00:01:53 -14327.870042] AUTODETECT spr round 1 (radius: 5)
+```
 
 ## Exercise 9: Coarse-grained parallelization
 
-Alternatively, we can parallelize across starting trees by running multiple RAxML-NG instances simultaneously:
+1, Alternatively, we can parallelize across starting trees by running multiple RAxML-NG instances simultaneously:
 ```
 for i in {1..2}; do (raxml-ng -msa fusob.raxml.rba -tree rand{5} -seed $i -threads 1 -prefix CT$i >CTlog$i &); done
 ```
-This will start 2 RAxML-NG instances, each doing 5 independent tree searches on 1 CPU core. RAxML-NG will run in background, so use `htop` to monitor progress (look at per-core CPU load!).
+2. This will start 2 RAxML-NG instances, each doing 5 independent tree searches on 1 CPU core. RAxML-NG will run in background, so use `htop` to monitor progress (look at per-core CPU load!).
 
-Once all searches have finished, check the runtimes and compare them to fine-grained parallelization with 2 threads:
+3. Once all searches have finished, check the runtimes and compare them to fine-grained parallelization with 2 threads:
 ```
 grep "Elapsed time:" CT*.raxml.log T*.raxml.log
 ```
+```
+CT1.raxml.log:Elapsed time: 40.091 seconds
+CT2.raxml.log:Elapsed time: 37.830 seconds
+T1.raxml.log:Elapsed time: 68.191 seconds
+T2.raxml.log:Elapsed time: 48.026 seconds
+```
 Is it worth to use coarse-grained parallelization on this dataset?
 
-Check the likelihood scores and pick the best tree:
+4. Check the likelihood scores and pick the best tree. Does it differ topologically from the best-scoring tree we obtained in Exercise 2? Do the likelihood scores differ? Why?
 ```
 grep "Final LogLikelihood" CT*.raxml.log | sort -k 3
 ```
-Does it differ topologically from the best-scoring tree we obtained in Exercise 2? Do the likelihood scores differ? Why?
-
+```
+CT1.raxml.log:Final LogLikelihood: -9974.663429
+CT2.raxml.log:Final LogLikelihood: -9974.663779
+```
 ## Exercise 10: ParGenes
 
 0. Check ParGenes options 
