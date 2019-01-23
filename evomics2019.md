@@ -89,7 +89,7 @@ raxml-ng --msa fusob.phy --model GTR+G --prefix S2
 ```
 grep "logLikelihood:" S2.raxml.log
 ```
-````
+```
 [00:00:07] ML tree search #1, logLikelihood: -9974.666846
 [00:00:13] ML tree search #2, logLikelihood: -9974.669424
 [00:00:20] ML tree search #3, logLikelihood: -9974.673880
@@ -205,7 +205,7 @@ Partition 1/1:
 $ raxml-ng --msa prot21.fa --model LG+G4 --prefix S6
 
 Final LogLikelihood: -2872.979205```
-
+```
 
 ## Exercise 5: Partitioned models
 
