@@ -360,6 +360,97 @@ python ~/software/ParGenes/pargenes/pargenes.py  -a ~/workshop_materials/ng-tuto
 
 3. Examine the results from both runs
 
+Results 1:
+```
+########################
+#    PARGENES v1.0.1   #
+########################
+ParGenes was called as follow:
+/home/phylogenomics/software/ParGenes/pargenes/pargenes.py -a /home/phylogenomics/software/ParGenes/examples/data/small/fasta_files/ -o parout -c 2 -m --scheduler openmp
+
+########################
+#    PARGENES v1.0.1   #
+########################
+ParGenes was called as follow:
+/home/phylogenomics/software/ParGenes/pargenes/pargenes.py -a /home/phylogenomics/software/ParGenes/examples/data/small/fasta_files/ -o parout -c 2 -m --scheduler openmp
+
+[0:00:00] end of MSAs initializations
+Calling mpi-scheduler: /home/phylogenomics/software/ParGenes/MPIScheduler/build/mpi-scheduler --openmp-scheduler /home/phylogenomics/software/ParGenes/pargenes/../raxml-ng/bin/raxml-ng parout/parse_run/parse_command.txt parout/parse_run 0
+Logs will be redirected to parout/parse_run/logs.txt
+[Warning] 2/9 commands failed
+  Average number of taxa: 9
+  Max number of taxa: 22
+  Average number of sites: 1711
+  Max number of sites: 6489
+  Recommended MAXIMUM number of cores: 1
+[Warning] Found 2 invalid MSAs (see parout/invalid_msas.txt)
+[0:00:00] end of parsing mpi-scheduler run
+[0:00:00] end of anlysing parsing results
+Calling mpi-scheduler: /home/phylogenomics/software/ParGenes/MPIScheduler/build/mpi-scheduler --openmp-scheduler /home/phylogenomics/software/ParGenes/pargenes/../modeltest/bin/modeltest-ng parout/modeltest_run/modeltest_command.txt parout/modeltest_run 0
+Logs will be redirected to parout/modeltest_run/logs.txt
+[0:00:51] end of modeltest mpi-scheduler run
+[0:00:51] end of parsing  modeltest results
+Calling mpi-scheduler: /home/phylogenomics/software/ParGenes/MPIScheduler/build/mpi-scheduler --openmp-scheduler /home/phylogenomics/software/ParGenes/pargenes/../raxml-ng/bin/raxml-ng parout/parse_run/parse_command.txt parout/parse_run 0
+Logs will be redirected to parout/parse_run/logs.txt
+[Warning] 2/9 commands failed
+  Average number of taxa: 9
+  Max number of taxa: 22
+  Average number of sites: 1711
+  Max number of sites: 6489
+  Recommended MAXIMUM number of cores: 1
+[Warning] Found 2 invalid MSAs (see parout/invalid_msas.txt)
+[0:00:51] end of the second parsing step
+Calling mpi-scheduler: /home/phylogenomics/software/ParGenes/MPIScheduler/build/mpi-scheduler --openmp-scheduler /home/phylogenomics/software/ParGenes/pargenes/../raxml-ng/bin/raxml-ng parout/mlsearch_run/mlsearch_command.txt parout/mlsearch_run 0
+Logs will be redirected to parout/mlsearch_run/logs.txt
+[0:00:54] end of mlsearch mpi-scheduler run
+[Warning] Total number of jobs that failed: 3
+[Warning] For a detailed list, see parout/failed_commands.txt
+[0:00:54] END OF THE RUN OF pargenes.py
+```
+
+Results 2:
+```
+########################
+#    PARGENES v1.0.1   #
+########################
+ParGenes was called as follow:
+/home/phylogenomics/software/ParGenes/pargenes/pargenes.py -a /home/phylogenomics/workshop_materials/ng-tutorial/ --msa-filter msa_filter -o parout2 -c 2 -m --scheduler openmp -d aa -s 5 -p 1
+
+########################
+#    PARGENES v1.0.1   #
+########################
+ParGenes was called as follow:
+/home/phylogenomics/software/ParGenes/pargenes/pargenes.py -a /home/phylogenomics/workshop_materials/ng-tutorial/ --msa-filter msa_filter -o parout2 -c 2 -m --scheduler openmp -d aa -s 5 -p 1
+
+[0:00:00] end of MSAs initializations
+Calling mpi-scheduler: /home/phylogenomics/software/ParGenes/MPIScheduler/build/mpi-scheduler --openmp-scheduler /home/phylogenomics/software/ParGenes/pargenes/../raxml-ng/bin/raxml-ng parout2/parse_run/parse_command.txt parout2/parse_run 0
+Logs will be redirected to parout2/parse_run/logs.txt
+  Average number of taxa: 21
+  Max number of taxa: 21
+  Average number of sites: 111
+  Max number of sites: 111
+  Recommended MAXIMUM number of cores: 1
+[0:00:00] end of parsing mpi-scheduler run
+[0:00:00] end of anlysing parsing results
+Calling mpi-scheduler: /home/phylogenomics/software/ParGenes/MPIScheduler/build/mpi-scheduler --openmp-scheduler /home/phylogenomics/software/ParGenes/pargenes/../modeltest/bin/modeltest-ng parout2/modeltest_run/modeltest_command.txt parout2/modeltest_run 0
+Logs will be redirected to parout2/modeltest_run/logs.txt
+[0:00:10] end of modeltest mpi-scheduler run
+[0:00:10] end of parsing  modeltest results
+Calling mpi-scheduler: /home/phylogenomics/software/ParGenes/MPIScheduler/build/mpi-scheduler --openmp-scheduler /home/phylogenomics/software/ParGenes/pargenes/../raxml-ng/bin/raxml-ng parout2/parse_run/parse_command.txt parout2/parse_run 0
+Logs will be redirected to parout2/parse_run/logs.txt
+  Average number of taxa: 21
+  Max number of taxa: 21
+  Average number of sites: 111
+  Max number of sites: 111
+  Recommended MAXIMUM number of cores: 3
+[0:00:11] end of the second parsing step
+Calling mpi-scheduler: /home/phylogenomics/software/ParGenes/MPIScheduler/build/mpi-scheduler --openmp-scheduler /home/phylogenomics/software/ParGenes/pargenes/../raxml-ng/bin/raxml-ng parout2/mlsearch_run/mlsearch_command.txt parout2/mlsearch_run 0
+Logs will be redirected to parout2/mlsearch_run/logs.txt
+[0:00:22] end of mlsearch mpi-scheduler run
+[0:00:23] end of selecting the best ML tree
+[0:00:23] END OF THE RUN OF pargenes.py
+```
+
 
 # Advanced topics
 
