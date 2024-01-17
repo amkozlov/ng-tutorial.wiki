@@ -1,3 +1,8 @@
+This is the full solution script which includes all command lines and results.<br>
+For the shortened version which will be presented to the students, see [evomics2024.md](https://github.com/amkozlov/ng-tutorial/blob/master/evomics2024.md).
+
+**NOTE:** Optional tasks are marked with an asterisk (*). 
+
 # Lab1: RAxML-NG Basics
 
 ## Exercise 0 : Getting ready
@@ -21,9 +26,9 @@ this will show RAxML-NG version and short usage help:
 ```
 RAxML-NG v. 1.2.1 released on 22.12.2023 by The Exelixis Lab.
 
+[...]
 System: Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz, 4 cores, 23 GB RAM
 
-[...]
 Usage: raxml-ng [OPTIONS]
 
 Commands (mutually exclusive):
@@ -251,17 +256,6 @@ Average relative RF distance in this tree set: 0.000000
 Number of unique topologies in this tree set: 1
 ```
 
-## Exercise 6 : RAxML-NG Web Server
-
-Vital-IT/SIB kindly developed and maintain the RAxML-NG web server available here:
-
-https://raxml-ng.vital-it.ch/
-
-No registration or payment required. However, allocated computational resources are limited, so it is not a good option for large datasets. 
-   
-If you have time, please feel free to play around with the web server (e.g., re-run Exercises 1 - 5).
-
-
 # Lab2: RAxML-NG Parallelization / Analyzing Large Datasets
 
 ## Exercise 7: Alignment compression
@@ -271,7 +265,7 @@ Before analyzing a large dataset, it is highly recommended to convert alignment 
 - you will get estimated memory requirements and the recommended number of threads for
 this dataset
 
-1, 1. Compress alignment file `fusob.phy`
+1. Compress alignment file `fusob.phy`
 ```
 raxml-ng --parse --msa fusob.phy --model GTR+G --prefix fusob
 ```
@@ -280,7 +274,7 @@ Partition 0: noname
 Model: GTR+FO+G4m
 Alignment sites / patterns: 1602 / 635
 Gaps: 10.13 %
-Invariant sites: 9.61 %
+Invariant sites: 67.79 %
 
 NOTE: Binary MSA file created: fusob.raxml.rba
 
@@ -291,28 +285,47 @@ NOTE: Binary MSA file created: fusob.raxml.rba
 
 2*. Explore how resource estimates change depending on the selected `--model` (e.g., `GTR`, `GTR+R8`)
 
-## Exercise 8: Fine-grained parallelization
-1. Use `--threads` option to re-run the same analysis with varying number of threads:
+## Exercise 8: Automatic and manual parallelization
+1. Run a tree search with automatic parallelization to establish a baseline (note `-seed 1`!):
 ```
-raxml-ng -search -msa fusob.raxml.rba -tree rand{10} -seed 1 -threads 1 -prefix T1
-raxml-ng -search -msa fusob.raxml.rba -tree rand{10} -seed 1 -threads 2 -prefix T2
+raxml-ng -search -msa fusob.raxml.rba -tree rand{10} -seed 1 -prefix TXWX
 ```
-2. Compare runtimes. Which number of threads yields the lowest runtime? Which number of threads is “optimal”?
-```
-grep "Elapsed time:" T*.raxml.log
-```
-```
-T1.raxml.log:Elapsed time: 68.191 seconds
-T2.raxml.log:Elapsed time: 48.026 seconds
+```  
+Analysis options:
+  parallelization: coarse-grained (auto), PTHREADS (auto)
+
+Parallelization scheme autoconfig: 4 worker(s) x 1 thread(s)
 ```
 
-3*. Try to oversubscribe CPU cores by using 3 or 4 threads. What do you observe? 
-```
-  parallelization: PTHREADS (3 threads), thread pinning: OFF
+2. Re-run the same tree search with different number of `--threads` and `--workers`. Can you find a configuration which beats the default heuristic in terms of runtime?
 
-[00:00:00 -18709.360432] Initial branch length optimization
-[00:00:30 -16006.630258] Model parameter optimization (eps = 10.000000)
-[00:01:53 -14327.870042] AUTODETECT spr round 1 (radius: 5)
+HINT: don't forget to change the `--prefix` for every run!
+
+HINT: you can use `grep "Elapsed time:" T*.raxml.log` to quickly compare runtimes.
+
+```
+raxml-ng -search -msa fusob.raxml.rba -tree rand{10} -seed 1 -workers 1 -prefix TXW1
+raxml-ng -search -msa fusob.raxml.rba -tree rand{10} -seed 1 -workers 2 -prefix TXW2
+raxml-ng -search -msa fusob.raxml.rba -tree rand{10} -seed 1 -threads 2 -workers 2 -prefix T2W2
+```
+Results:
+```
+T2W2.raxml.log:Elapsed time: 11.995 seconds
+TXW1.raxml.log:Elapsed time: 9.752 seconds
+TXW2.raxml.log:Elapsed time: 8.551 seconds
+TXWX.raxml.log:Elapsed time: 10.398 seconds
+```
+
+3*. Try to oversubscribe CPU cores by using 9 or more threads. What do you observe? 
+```
+raxml-ng -search -msa fusob.raxml.rba -threads 10 -prefix T10
+```
+```
+  parallelization: coarse-grained (auto), PTHREADS (10 threads), thread pinning: OFF
+
+ERROR: CPU core oversubscription detected! RAxML-NG will terminate now to avoid wasting resources.
+NOTE:  Details: https://github.com/amkozlov/raxml-ng/wiki/Parallelization#core-oversubscription
+NOTE:  You can use '--force perf_threads' to disable this check, but ONLY if you are 200% sure this is a false alarm!
 ```
 
 ## Exercise 9: Coarse-grained parallelization
