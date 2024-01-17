@@ -19,7 +19,10 @@ raxml-ng
 ```
 this will show RAxML-NG version and short usage help:
 ```
-RAxML-NG v. 0.8.0 BETA released on 11.01.2019 by The Exelixis Lab.
+RAxML-NG v. 1.2.1 released on 22.12.2023 by The Exelixis Lab.
+
+System: Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz, 4 cores, 23 GB RAM
+
 [...]
 Usage: raxml-ng [OPTIONS]
 
