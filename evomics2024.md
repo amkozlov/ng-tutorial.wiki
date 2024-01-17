@@ -328,34 +328,21 @@ NOTE:  Details: https://github.com/amkozlov/raxml-ng/wiki/Parallelization#core-o
 NOTE:  You can use '--force perf_threads' to disable this check, but ONLY if you are 200% sure this is a false alarm!
 ```
 
-## Exercise 9: Coarse-grained parallelization
+## Exercise 9: Adaptive search
 
-1, Alternatively, we can parallelize across starting trees by running multiple RAxML-NG instances simultaneously:
+1. For this exercise, we will be using an experimental version of RAxML-NG. Please make sure that you specify the correct binary, `raxml-ng-adaptive`:
 ```
-for i in {1..2}; do (raxml-ng -msa fusob.raxml.rba -tree rand{5} -seed $i -threads 1 -prefix CT$i >CTlog$i &); done
+raxml-ng-adaptive
 ```
-2. This will start 2 RAxML-NG instances, each doing 5 independent tree searches on 1 CPU core. RAxML-NG will run in background, so use `htop` to monitor progress (look at per-core CPU load!).
+```
+RAxML-NG v. 1.2.1-adaptive released on 12.01.2024 by The Exelixis Lab.
+```
+2. Run the adaptive tree search for the dataset from the Exercise 5 (`prim.phy` with partitioned model). Compare runtimes and likelihoods. Can you spot the differences in the log files?
 
-3. Once all searches have finished, check the runtimes and compare them to fine-grained parallelization with 2 threads:
 ```
-grep "Elapsed time:" CT*.raxml.log T*.raxml.log
-```
-```
-CT1.raxml.log:Elapsed time: 40.091 seconds
-CT2.raxml.log:Elapsed time: 37.830 seconds
-T1.raxml.log:Elapsed time: 68.191 seconds
-T2.raxml.log:Elapsed time: 48.026 seconds
-```
-Is it worth to use coarse-grained parallelization on this dataset?
 
-4. Check the likelihood scores and pick the best tree. Does it differ topologically from the best-scoring tree we obtained in Exercise 2? Do the likelihood scores differ? Why?
 ```
-grep "Final LogLikelihood" CT*.raxml.log | sort -k 3
-```
-```
-CT1.raxml.log:Final LogLikelihood: -9974.663429
-CT2.raxml.log:Final LogLikelihood: -9974.663779
-```
+
 ## Exercise 10: ParGenes
 
 0. Check ParGenes options 
