@@ -355,6 +355,8 @@ NOTE:  Details: https://github.com/amkozlov/raxml-ng/wiki/Parallelization#core-o
 NOTE:  You can use '--force perf_threads' to disable this check, but ONLY if you are 200% sure this is a false alarm!
 ```
 
+For more details on RAxML-NG parallelization, please read: https://github.com/amkozlov/raxml-ng/wiki/Parallelization
+
 ## Exercise 9: Adaptive search
 
 **1.** For this exercise, we will be using an experimental version of RAxML-NG. Please make sure that you specify the correct binary, `raxml-ng-adaptive`:
