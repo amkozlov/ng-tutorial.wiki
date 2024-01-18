@@ -7,7 +7,7 @@ For the shortened version which will be presented to the students, see [evomics2
 
 ## Exercise 0 : Getting ready
 
-1. Check input data:
+**1.** Check input data:
 ```
 cd /home/phylogenomics/workshop_materials/ng-tutorial/
 ls
@@ -18,7 +18,7 @@ you should see roughly the following:
 bad.fa  fusob.phy  multi199.phy   multi5.map  prim.cons   prim.phy   prot140.part        prot21.fa    prot21.fa.log  prot21.fa.tree  rbcl.phy     terrace.fa
 ```
 
-2. Run RAxML-NG binary without parameters
+**2.** Run RAxML-NG binary without parameters
 ```
 raxml-ng
 ```
@@ -36,7 +36,7 @@ Commands (mutually exclusive):
 [...]
 ```
 
-3. It is always a good idea to run alignment sanity check before starting the actual analysis:
+**3.** It is always a good idea to run alignment sanity check before starting the actual analysis:
 
 ```
 raxml-ng --check --msa prim.phy --model GTR+G
@@ -45,15 +45,15 @@ This alignment is clean, so you should see:
 ```
 Alignment can be successfully read by RAxML-NG.
 ```
-4*. Run `--check` command again with `bad.fa` and examine error and warning messages.
+**4.\*** Run `--check` command again with `bad.fa` and examine error and warning messages.
 
 ## Exercise 1 : Tree search
 
-1. Infer ML tree with default parameters (10 random + 10 parsimony starting trees):
+**1.** Infer ML tree with default parameters (10 random + 10 parsimony starting trees):
 ```
 raxml-ng --msa prim.phy --model GTR+G --prefix S1
 ```
-2. Check log-likelihoods for all 20 resulting trees:
+**2.** Check log-likelihoods for all 20 resulting trees:
 ```
 grep "logLikelihood:" S1.raxml.log
 ```
@@ -80,7 +80,7 @@ Result:
 [00:00:01] [worker #1] ML tree search #18, logLikelihood: -5709.021075
 [00:00:01] [worker #3] ML tree search #20, logLikelihood: -5709.006120
 ```
-3. Check topological distances between trees (so-called Robinson-Foulds or RF distance):
+**3.** Check topological distances between trees (so-called Robinson-Foulds or RF distance):
 ```
 raxml-ng --rfdist --tree S1.raxml.mlTrees --prefix RF1
 ```
@@ -90,7 +90,7 @@ Average absolute RF distance in this tree set: 0.000000
 Average relative RF distance in this tree set: 0.000000
 Number of unique topologies in this tree set: 1
 ```
-4*. Repeat steps 1, 2 and 3 for `fusob.phy`, using 5 random + 5 parsimony starting trees.
+**4.\*** Repeat steps 1, 2 and 3 for `fusob.phy`, using 5 random + 5 parsimony starting trees.
 ```
 raxml-ng --msa fusob.phy --model GTR+G --prefix S2
 ```
@@ -123,24 +123,24 @@ Number of unique topologies in this tree set: 3
 
 ## Exercise 2 : Bootstrapping / "all-in-one"
 
-1. Run "all-in-one" analysis (ML tree search + bootstrapping + branch support mapping): 
+**1.** Run "all-in-one" analysis (ML tree search + bootstrapping + branch support mapping): 
 ```
 raxml-ng --all --msa prim.phy --model GTR+G --prefix A1
 ```
 This is convenient, but not always possible/efficient for large datasets! We will explore an alternative approach in Lab #2.
 
-2. Open `A1.raxml.support` in the tree viewer of your choice.
+**2.** Open `A1.raxml.support` in the tree viewer of your choice.
 
-3*. Repeat step 1. using a fixed number of bootstrap replicates (100). Did this change the support values?
+**3.\*** Repeat step 1. using a fixed number of bootstrap replicates (100). Did this change the support values?
 
 ## Exercise 3: Tree likelihood evaluation
 The `--evaluate` command computes the likelihood of a fixed tree topology after re-optimizing all model parameters and branch lengths. We will use it to compare different evolutionary models:
 ```
 raxml-ng --evaluate --msa prim.phy --tree S1.raxml.bestTree --model GTR+G --prefix E_GTRG
 ```
-1. Repeat the above command for `GTR+R4`, `GTR`, `JC` and `JC+G` models. Don't forget to change the `--prefix`!
+**1.** Repeat the above command for `GTR+R4`, `GTR`, `JC` and `JC+G` models. Don't forget to change the `--prefix`!
 
-2. Check the log-likelihood scores:
+**2.** Check the log-likelihood scores:
 ```
 grep "Final LogLikelihood:" E*.raxml.log
 ```
@@ -148,7 +148,7 @@ Which model yields the highest log-likelihood? Does it mean that this model shou
 
 Parameter-rich models are more prone to overfitting the data. Thus, special criteria have been developed to compare models with different number of free parameters. In phylogenetics, [AIC/AICc](https://en.wikipedia.org/wiki/Akaike_information_criterion) and [BIC](https://en.wikipedia.org/wiki/Bayesian_information_criterion) are most commonly used.
 
-3. Check AIC/BIC scores for our runs (lower values are better):
+**3.** Check AIC/BIC scores for our runs (lower values are better):
 ```
 grep "AIC score" E*.raxml.log
 ```
@@ -176,7 +176,8 @@ E_JC.raxml.log:AIC score: 12890.404907 / AICc score: 12891.459701 / BIC score: 1
 ```
 
 ## Exercise 4: Protein data and ModelTest-NG
-1. Check online help 
+
+**1.** Check online help 
 ```
 modeltest-ng --help
 ```
@@ -184,13 +185,13 @@ Important options are:
 - `-i ALIGNMENT`
 - `-d DATATYPE`, where `DATATYPE` is `nt` (default) or `aa`
 
-2. Run model selection for `prot21.fa` (protein alignment): 
+**2.** Run model selection for `prot21.fa` (protein alignment): 
 ```
 modeltest-ng -i prot21.fa -d aa
 ```
-3. Run tree inference with the best-scoring model determined by ModelTest-NG.
+**3.** Run tree inference with the best-scoring model determined by ModelTest-NG.
 
-4*. Re-run ModelTest-NG including the `LG4M` and `LG4X` models which are not tested by default. 
+**4.\*** Re-run ModelTest-NG including the `LG4M` and `LG4X` models which are not tested by default. 
 
 Results:
 ```
@@ -199,14 +200,15 @@ modeltest-ng -i prot21.fa -d aa
 Partition 1/1:
                          Model         Score        Weight
 ----------------------------------------------------------
-       BIC               LG+G4     6005.4554        0.5062
-       AIC             LG+I+G4     5893.6825        0.7923
-      AICc               LG+G4     5941.3599        0.5402
+       BIC               LG+G4     6005.4633        0.5063
+       AIC             LG+I+G4     5893.6905        0.7923
+      AICc               LG+G4     5941.3678        0.5403
 ```
 ```
-$ raxml-ng --msa prot21.fa --model LG+G4 --prefix S6
-
-Final LogLikelihood: -2872.979205```
+raxml-ng --msa prot21.fa --model LG+G4 --prefix S6
+```
+```
+Final LogLikelihood: -2872.979205
 ```
 
 ## Exercise 5: Partitioned models
@@ -221,8 +223,8 @@ JC+I, tRNA=505-656
 GTR+R4+FC, NADH5=657-898
 HKY, NADH4p3=3-504/3
 ```
-1. Re-run tree inference for `prim.phy` using partitioned model in `prim2.part`. 
-2. Compare the results (log-likelihood and tree topology) to the Exercise 1. 
+**1.** Re-run tree inference for `prim.phy` using partitioned model in `prim2.part`. 
+**2.** Compare the results (log-likelihood and tree topology) to the Exercise 1. 
 ```
 raxml-ng --msa prim.phy --model prim2.part --prefix P1
 ```
@@ -248,11 +250,11 @@ Number of unique topologies in this tree set: 1
 
 ## Exercise 6: Constrained tree search
 
-1. 
+**1.**
 
 ```
 ```
-2. 
+**2.**
 
 # Lab #2: Parallelization / Analyzing Large Datasets
 
@@ -263,7 +265,7 @@ Before analyzing a large dataset, it is highly recommended to convert alignment 
 - you will get estimated memory requirements and the recommended number of threads for
 this dataset
 
-1. Compress alignment file `fusob.phy`
+**1.** Compress alignment file `fusob.phy`
 ```
 raxml-ng --parse --msa fusob.phy --model GTR+G --prefix fusob
 ```
@@ -281,10 +283,11 @@ NOTE: Binary MSA file created: fusob.raxml.rba
 * Recommended number of threads / MPI processes: 3
 ```
 
-2*. Explore how resource estimates change depending on the selected `--model` (e.g., `GTR`, `GTR+R8`)
+**2.\*** Explore how resource estimates change depending on the selected `--model` (e.g., `GTR`, `GTR+R8`)
 
 ## Exercise 8: Automatic and manual parallelization
-1. Run a tree search with automatic parallelization to establish a baseline (note `-seed 1`!):
+
+**1.** Run a tree search with automatic parallelization to establish a baseline (note `-seed 1`!):
 ```
 raxml-ng -search -msa fusob.raxml.rba -tree rand{10} -seed 1 -prefix TXWX
 ```
@@ -295,7 +298,7 @@ Analysis options:
 Parallelization scheme autoconfig: 4 worker(s) x 1 thread(s)
 ```
 
-2. Re-run the same tree search with different number of `--threads` and `--workers`. Can you find a configuration which beats the default heuristic in terms of runtime?<br>
+**2.** Re-run the same tree search with different number of `--threads` and `--workers`. Can you find a configuration which beats the default heuristic in terms of runtime?<br>
 HINT: don't forget to change the `--prefix` for every run!<br>
 HINT: you can use `grep "Elapsed time:" T*.raxml.log` to quickly compare runtimes.
 
@@ -312,7 +315,7 @@ TXW2.raxml.log:Elapsed time: 8.551 seconds
 TXWX.raxml.log:Elapsed time: 10.398 seconds
 ```
 
-3*. Try to oversubscribe CPU cores by using 9 or more threads. What do you observe? 
+**3.\*** Try to oversubscribe CPU cores by using 9 or more threads. What do you observe? 
 ```
 raxml-ng -search -msa fusob.raxml.rba -threads 10 -prefix T10
 ```
@@ -326,14 +329,14 @@ NOTE:  You can use '--force perf_threads' to disable this check, but ONLY if you
 
 ## Exercise 9: Adaptive search
 
-1. For this exercise, we will be using an experimental version of RAxML-NG. Please make sure that you specify the correct binary, `raxml-ng-adaptive`:
+**1.** For this exercise, we will be using an experimental version of RAxML-NG. Please make sure that you specify the correct binary, `raxml-ng-adaptive`:
 ```
 raxml-ng-adaptive
 ```
 ```
 RAxML-NG v. 1.2.1-adaptive released on 12.01.2024 by The Exelixis Lab.
 ```
-2. Run the adaptive tree search for the dataset from the Exercise 5 (`prim.phy` with partitioned model). Compare runtimes, likelihoods, and best-found ML tree topologies. Can you spot the differences in the log files?
+**2.** Run the adaptive tree search for the dataset from the Exercise 5 (`prim.phy` with partitioned model). Compare runtimes, likelihoods, and best-found ML tree topologies. Can you spot the differences in the log files?
 
 ```
 raxml-ng-adaptive --adaptive --msa prim.phy --model prim2.part --prefix P1A
@@ -373,7 +376,7 @@ Average relative RF distance in this tree set: 0.000000
 Number of unique topologies in this tree set: 1
 ```
 
-3*. Run the adaptive tree search for `fusob.phy`. Compare the results with Excercise 1.4.
+**3.\*** Run the adaptive tree search for `fusob.phy`. Compare the results with Excercise 1.4.
 ```
 raxml-ng-adaptive --adaptive --msa fusob.phy --model GTR+G --prefix S2A
 ```
@@ -412,17 +415,17 @@ Number of unique topologies in this tree set: 1
 
 ## Exercise 10 : Bootstrapping revisited
 
-1. Infer bootstrap replicate trees:
+**1.** Infer bootstrap replicate trees:
 ```
 raxml-ng --bootstrap --msa prim.phy --model GTR+G --prefix B1
 ```
-2. Compute and map bootstrap support values to the best ML tree:
+**2.** Compute and map bootstrap support values to the best ML tree:
 ```
 raxml-ng --support --tree S1.raxml.bestTree --bs-trees B1.raxml.bootstraps --prefix B2 
 ```
-3. Open `B2.raxml.support` in the tree viewer of your choice.
+**3.** Open `B2.raxml.support` in the tree viewer of your choice.
 
-4*. Recompute support values using the Transfer Bootstrap Expectation (TBE) algorithm. Did this change the support values? <br>
+**4.\*** Recompute support values using the Transfer Bootstrap Expectation (TBE) algorithm. Did this change the support values? <br>
 HINT: you do NOT need to re-infer the bootstrap trees!
 ```
 raxml-ng --support --tree S1.raxml.bestTree --bs-trees B1.raxml.bootstraps --bs-metric TBE --prefix B3
@@ -430,23 +433,23 @@ raxml-ng --support --tree S1.raxml.bestTree --bs-trees B1.raxml.bootstraps --bs-
 
 ## Exercise 11: ParGenes
 
-0. Check ParGenes options 
+**0.** Check ParGenes options 
 ```
 python ~/software/ParGenes/pargenes/pargenes.py  --help
 ```
-1. Analyze all alignments in the  `~/software/ParGenes/examples/data/small/fasta_files/` folder () using default ParGenes settings
+**1.** Analyze all alignments in the  `~/software/ParGenes/examples/data/small/fasta_files/` folder () using default ParGenes settings
 
 ```
 python ~/software/ParGenes/pargenes/pargenes.py  -a ~/software/ParGenes/examples/data/small/fasta_files/  -o parout -c 2 -m --scheduler openmp
 ```
 
-2*. Run model testing and tree inference from 1 parsimony + 5 random starting trees for the `prot21.fa` alignment.
+**2.\***. Run model testing and tree inference from 1 parsimony + 5 random starting trees for the `prot21.fa` alignment.
 
 ```
 python ~/software/ParGenes/pargenes/pargenes.py  -a ~/workshop_materials/ng-tutorial/ --msa-filter msa_filter -o parout2 -c 2 -m --scheduler openmp -d aa -s 5 -p 1
 ```
 
-3. Examine the results from both runs
+**3.** Examine the results from both runs
 
 Results 1:
 ```
