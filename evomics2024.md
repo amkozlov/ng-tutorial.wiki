@@ -131,7 +131,7 @@ This is convenient, but not always possible/efficient for large datasets! We wil
 
 2. Open `A1.raxml.support` in the tree viewer of your choice.
 
-3*. Repeat bootstrapping using a fixed number of replicates (100). Did this change the support values?
+3*. Repeat step 1. using a fixed number of bootstrap replicates (100). Did this change the support values?
 
 ## Exercise 3: Tree likelihood evaluation
 The `--evaluate` command computes the likelihood of a fixed tree topology after re-optimizing all model parameters and branch lengths. We will use it to compare different evolutionary models:
@@ -158,21 +158,21 @@ Results:
 ```
 grep "Final LogLikelihood:" E*.raxml.log
 
-E_GTR.raxml.log:Final LogLikelihood: -5934.159081
-E_GTRG.raxml.log:Final LogLikelihood: -5709.005399
-E_GTRR.raxml.log:Final LogLikelihood: -5706.012286
-E_JC.raxml.log:Final LogLikelihood: -6424.203377
-E_JCG.raxml.log:Final LogLikelihood: -6272.469065
+E_GTRG.raxml.log:Final LogLikelihood: -5715.693753
+E_GTRR4.raxml.log:Final LogLikelihood: -5714.610468
+E_GTR.raxml.log:Final LogLikelihood: -5934.558984
+E_JCG.raxml.log:Final LogLikelihood: -6272.478819
+E_JC.raxml.log:Final LogLikelihood: -6424.202453
 ```
 
 ```
-$ grep "AIC score" E*.raxml.log
+grep "AIC score" E*.raxml.log
 
-E_GTR.raxml.log:AIC score: 11926.318162 / AICc score: 11928.322770 / BIC score: 12065.523094
-E_GTRG.raxml.log:AIC score: 11478.010798 / AICc score: 11480.156127 / BIC score: 11622.015900
-E_GTRR.raxml.log:AIC score: 11482.024572 / AICc score: 11484.948006 / BIC score: 11650.030524
-E_JC.raxml.log:AIC score: 12890.406755 / AICc score: 12891.461549 / BIC score: 12991.210326
-E_JCG.raxml.log:AIC score: 12588.938129 / AICc score: 12590.094701 / BIC score: 12694.541871
+E_GTRG.raxml.log:AIC score: 11491.387506 / AICc score: 11493.532834 / BIC score: 11635.392608
+E_GTRR4.raxml.log:AIC score: 11499.220936 / AICc score: 11502.144370 / BIC score: 11667.226889
+E_GTR.raxml.log:AIC score: 11927.117968 / AICc score: 11929.122576 / BIC score: 12066.322900
+E_JCG.raxml.log:AIC score: 12588.957638 / AICc score: 12590.114210 / BIC score: 12694.561380
+E_JC.raxml.log:AIC score: 12890.404907 / AICc score: 12891.459701 / BIC score: 12991.208478
 ```
 
 ## Exercise 4: Protein data and ModelTest-NG
@@ -245,6 +245,14 @@ Average absolute RF distance in this tree set: 0.000000
 Average relative RF distance in this tree set: 0.000000
 Number of unique topologies in this tree set: 1
 ```
+
+## Exercise 6: Constrained tree search
+
+1. 
+
+```
+```
+2. 
 
 # Lab #2: Parallelization / Analyzing Large Datasets
 
@@ -532,8 +540,7 @@ Logs will be redirected to parout2/mlsearch_run/logs.txt
 ```
 
 
-# Advanced topics
+# Further reading
 
-## Exercise 11: Constrained tree search
-
-## Exercise 12: Multistate/morphological data
+RAxML-NG documentation: https://github.com/amkozlov/raxml-ng/wiki
+Detailed RAxML-NG tutorial: https://github.com/amkozlov/raxml-ng/wiki/Tutorial
