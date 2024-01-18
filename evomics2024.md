@@ -3,7 +3,7 @@ For the shortened version which will be presented to the students, see [evomics2
 
 **NOTE:** Optional tasks are marked with an asterisk (*). 
 
-# Lab1: RAxML-NG Basics
+# Lab #1: RAxML-NG Basics
 
 ## Exercise 0 : Getting ready
 
@@ -247,7 +247,7 @@ Average relative RF distance in this tree set: 0.000000
 Number of unique topologies in this tree set: 1
 ```
 
-# Lab2: RAxML-NG Parallelization / Analyzing Large Datasets
+# Lab #2: Parallelization / Analyzing Large Datasets
 
 ## Exercise 7: Alignment compression
 
