@@ -59,26 +59,26 @@ grep "logLikelihood:" S1.raxml.log
 ```
 Result:
 ```
-[00:00:00] ML tree search #1, logLikelihood: -5708.961164
-[00:00:01] ML tree search #2, logLikelihood: -5709.001321
-[00:00:02] ML tree search #3, logLikelihood: -5708.928444
-[00:00:03] ML tree search #4, logLikelihood: -5708.958315
-[00:00:03] ML tree search #5, logLikelihood: -5708.932260
-[00:00:04] ML tree search #6, logLikelihood: -5708.941449
-[00:00:05] ML tree search #7, logLikelihood: -5708.959505
-[00:00:05] ML tree search #8, logLikelihood: -5708.951658
-[00:00:06] ML tree search #9, logLikelihood: -5709.022061
-[00:00:07] ML tree search #10, logLikelihood: -5708.926872
-[00:00:08] ML tree search #11, logLikelihood: -5709.016549
-[00:00:08] ML tree search #12, logLikelihood: -5709.022648
-[00:00:09] ML tree search #13, logLikelihood: -5709.009746
-[00:00:10] ML tree search #14, logLikelihood: -5709.012081
-[00:00:10] ML tree search #15, logLikelihood: -5709.017948
-[00:00:11] ML tree search #16, logLikelihood: -5709.017067
-[00:00:11] ML tree search #17, logLikelihood: -5709.030238
-[00:00:12] ML tree search #18, logLikelihood: -5709.014300
-[00:00:13] ML tree search #19, logLikelihood: -5709.018029
-[00:00:13] ML tree search #20, logLikelihood: -5709.017251
+[00:00:00] [worker #0] ML tree search #1, logLikelihood: -5708.940514
+[00:00:00] [worker #2] ML tree search #3, logLikelihood: -5709.367652
+[00:00:00] [worker #3] ML tree search #4, logLikelihood: -5708.950769
+[00:00:00] [worker #1] ML tree search #2, logLikelihood: -5708.981882
+[00:00:00] [worker #0] ML tree search #5, logLikelihood: -5708.969503
+[00:00:00] [worker #2] ML tree search #7, logLikelihood: -5708.949393
+[00:00:00] [worker #1] ML tree search #6, logLikelihood: -5708.936930
+[00:00:00] [worker #3] ML tree search #8, logLikelihood: -5709.023648
+[00:00:01] [worker #0] ML tree search #9, logLikelihood: -5708.976056
+[00:00:01] [worker #2] ML tree search #11, logLikelihood: -5709.009527
+[00:00:01] [worker #1] ML tree search #10, logLikelihood: -5708.943575
+[00:00:01] [worker #3] ML tree search #12, logLikelihood: -5709.015055
+[00:00:01] [worker #0] ML tree search #13, logLikelihood: -5708.968725
+[00:00:01] [worker #2] ML tree search #15, logLikelihood: -5709.020541
+[00:00:01] [worker #1] ML tree search #14, logLikelihood: -5709.013903
+[00:00:01] [worker #3] ML tree search #16, logLikelihood: -5709.012914
+[00:00:01] [worker #0] ML tree search #17, logLikelihood: -5709.010325
+[00:00:01] [worker #2] ML tree search #19, logLikelihood: -5709.021621
+[00:00:01] [worker #1] ML tree search #18, logLikelihood: -5709.021075
+[00:00:01] [worker #3] ML tree search #20, logLikelihood: -5709.006120
 ```
 3. Check topological distances between trees (so-called Robinson-Foulds or RF distance):
 ```
@@ -90,7 +90,7 @@ Average absolute RF distance in this tree set: 0.000000
 Average relative RF distance in this tree set: 0.000000
 Number of unique topologies in this tree set: 1
 ```
-4*. Repeat steps 1 and 2 for `fusob.phy`.
+4*. Repeat steps 1, 2 and 3 for `fusob.phy`, using 5 random + 5 parsimony starting trees.
 ```
 raxml-ng --msa fusob.phy --model GTR+G --prefix S2
 ```
@@ -98,24 +98,27 @@ raxml-ng --msa fusob.phy --model GTR+G --prefix S2
 grep "logLikelihood:" S2.raxml.log
 ```
 ```
-[00:00:07] ML tree search #1, logLikelihood: -9974.666846
-[00:00:13] ML tree search #2, logLikelihood: -9974.669424
-[00:00:20] ML tree search #3, logLikelihood: -9974.673880
-[00:00:25] ML tree search #4, logLikelihood: -9980.602445
-[00:00:30] ML tree search #5, logLikelihood: -9974.670042
-[00:00:36] ML tree search #6, logLikelihood: -9980.601596
+[00:00:02] [worker #2] ML tree search #3, logLikelihood: -9974.673091
+[00:00:02] [worker #0] ML tree search #1, logLikelihood: -9974.665558
+[00:00:02] [worker #1] ML tree search #2, logLikelihood: -9980.906638
+[00:00:03] [worker #3] ML tree search #4, logLikelihood: -9974.663320
+[00:00:04] [worker #2] ML tree search #7, logLikelihood: -9980.906494
+[00:00:04] [worker #1] ML tree search #6, logLikelihood: -9974.670122
+[00:00:04] [worker #3] ML tree search #8, logLikelihood: -9974.669716
+[00:00:05] [worker #0] ML tree search #5, logLikelihood: -9974.671526
+[00:00:06] [worker #1] ML tree search #10, logLikelihood: -9974.666947
+[00:00:07] [worker #0] ML tree search #9, logLikelihood: -9981.909653
 ```
 
 ```
 raxml-ng --rfdist --tree S2.raxml.mlTrees --prefix RF2
 ```
 ```
-Reading input trees from file: S2.raxml.mlTrees
-Loaded 6 trees with 38 taxa.
+Loaded 10 trees with 38 taxa.
 
-Average absolute RF distance in this tree set: 4.266667
-Average relative RF distance in this tree set: 0.060952
-Number of unique topologies in this tree set: 2
+Average absolute RF distance in this tree set: 5.244444
+Average relative RF distance in this tree set: 0.074921
+Number of unique topologies in this tree set: 3
 ```
 
 ## Exercise 2 : Bootstrapping / "all-in-one"
@@ -128,7 +131,7 @@ This is convenient, but not always possible/efficient for large datasets! We wil
 
 2. Open `A1.raxml.support` in the tree viewer of your choice.
 
-3*. Repeat bootstrapping using a fixed number of replicates (100). Did this changed the support values?
+3*. Repeat bootstrapping using a fixed number of replicates (100). Did this change the support values?
 
 ## Exercise 3: Tree likelihood evaluation
 The `--evaluate` command computes the likelihood of a fixed tree topology after re-optimizing all model parameters and branch lengths. We will use it to compare different evolutionary models:
@@ -235,13 +238,9 @@ P1.raxml.log:Final LogLikelihood: -5673.806570
 
 RF distances:
 ```
-cat S1.raxml.bestTree P1.raxml.bestTree > S1P1.trees 
-raxml-ng --rfdist --tree S1P1.trees --prefix RF5
+raxml-ng --rf S1.raxml.bestTree,P1.raxml.bestTree
 ```
 ```
-Reading input trees from file: S1P1.trees
-Loaded 2 trees with 12 taxa.
-
 Average absolute RF distance in this tree set: 0.000000
 Average relative RF distance in this tree set: 0.000000
 Number of unique topologies in this tree set: 1
@@ -288,10 +287,8 @@ Analysis options:
 Parallelization scheme autoconfig: 4 worker(s) x 1 thread(s)
 ```
 
-2. Re-run the same tree search with different number of `--threads` and `--workers`. Can you find a configuration which beats the default heuristic in terms of runtime?
-
-HINT: don't forget to change the `--prefix` for every run!
-
+2. Re-run the same tree search with different number of `--threads` and `--workers`. Can you find a configuration which beats the default heuristic in terms of runtime?<br>
+HINT: don't forget to change the `--prefix` for every run!<br>
 HINT: you can use `grep "Elapsed time:" T*.raxml.log` to quickly compare runtimes.
 
 ```
@@ -328,7 +325,7 @@ raxml-ng-adaptive
 ```
 RAxML-NG v. 1.2.1-adaptive released on 12.01.2024 by The Exelixis Lab.
 ```
-2. Run the adaptive tree search for the dataset from the Exercise 5 (`prim.phy` with partitioned model). Compare runtimes, likelihoods, and best-found ML tree topology. Can you spot the differences in the log files?
+2. Run the adaptive tree search for the dataset from the Exercise 5 (`prim.phy` with partitioned model). Compare runtimes, likelihoods, and best-found ML tree topologies. Can you spot the differences in the log files?
 
 ```
 raxml-ng-adaptive --adaptive --msa prim.phy --model prim2.part --prefix P1A
@@ -384,6 +381,9 @@ raxml-ng --support --tree S1.raxml.bestTree --bs-trees B1.raxml.bootstraps --pre
 
 4*. Recompute support values using the transfer bootstrap algorithm (TBE). Did this change the support values? <br>
 HINT: you do NOT need to re-infer the bootstrap trees!
+```
+
+```
 
 ## Exercise 11: ParGenes
 
