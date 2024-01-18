@@ -224,6 +224,7 @@ GTR+R4+FC, NADH5=657-898
 HKY, NADH4p3=3-504/3
 ```
 **1.** Re-run tree inference for `prim.phy` using partitioned model in `prim2.part`. 
+
 **2.** Compare the results (log-likelihood and tree topology) to the Exercise 1. 
 ```
 raxml-ng --msa prim.phy --model prim2.part --prefix P1
@@ -250,11 +251,38 @@ Number of unique topologies in this tree set: 1
 
 ## Exercise 6: Constrained tree search
 
-**1.**
+**1.** Establish a baseline: run regular (unconstrained) tree search on `prim.phy` with 100 random + 100 parsimony starting trees:
 
 ```
+raxml-ng --search --msa prim.phy --model GTR+G -tree rand{100},pars{100} --prefix C0 --seed 1
 ```
-**2.**
+**2.** Re-run the same search with a topological constraint defined in `prim1.cons`:
+```
+raxml-ng --search --msa prim.phy --model GTR+G -tree rand{100},pars{100} --prefix C1 --seed 1 --tree-constraint prim1.cons
+```
+**3.**  Re-run the same search again now with a diffent constraint, `prim2.cons`:
+```
+raxml-ng --search --msa prim.phy --model GTR+G -tree rand{100},pars{100} --prefix C2 --seed 1 --tree-constraint prim2.cons
+```
+**4.** Compare runtimes and likelihoods among all three runs. How can we interpret the results?
+
+Results:
+```
+grep "Final LogLikelihood:" C*.raxml.log
+```
+```
+C0.raxml.log:Final LogLikelihood: -5708.923405
+C1.raxml.log:Final LogLikelihood: -5708.926239
+C2.raxml.log:Final LogLikelihood: -5779.491583
+```
+```
+grep "Elapsed time:" C*.raxml.log
+```
+```
+C0.raxml.log:Elapsed time: 23.629 seconds
+C1.raxml.log:Elapsed time: 17.553 seconds
+C2.raxml.log:Elapsed time: 17.987 seconds
+```
 
 # Lab #2: Parallelization / Analyzing Large Datasets
 
