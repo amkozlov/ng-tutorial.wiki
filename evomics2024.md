@@ -118,26 +118,17 @@ Average relative RF distance in this tree set: 0.060952
 Number of unique topologies in this tree set: 2
 ```
 
-## Exercise 2 : Bootstrapping
+## Exercise 2 : Bootstrapping / "all-in-one"
 
-1. Infer bootstrap replicate trees:
-```
-raxml-ng --bootstrap --msa prim.phy --model GTR+G --prefix B1
-```
-2. Map bootstrap support values to the best ML trees:
-```
-raxml-ng --support --tree S1.raxml.bestTree --bs-trees B1.raxml.bootstraps --prefix B2 
-```
-3. Open `B2.raxml.support` in the tree viewer of your choice.
-
-4*. Repeat bootstrapping using a fixed number of replicates (100). Did this changed the support values?
-
-### Lazy "all-in-one" analysis
-ML tree search, bootstrapping and branch support mapping can be performed with a single `raxml-ng --all` invocation: 
+1. Run "all-in-one" analysis (ML tree search + bootstrapping + branch support mapping): 
 ```
 raxml-ng --all --msa prim.phy --model GTR+G --prefix A1
 ```
-However, this is not always possible/efficient for large datasets!
+This is convenient, but not always possible/efficient for large datasets! We will explore an alternative approach in Lab #2.
+
+2. Open `A1.raxml.support` in the tree viewer of your choice.
+
+3*. Repeat bootstrapping using a fixed number of replicates (100). Did this changed the support values?
 
 ## Exercise 3: Tree likelihood evaluation
 The `--evaluate` command computes the likelihood of a fixed tree topology after re-optimizing all model parameters and branch lengths. We will use it to compare different evolutionary models:
@@ -337,13 +328,64 @@ raxml-ng-adaptive
 ```
 RAxML-NG v. 1.2.1-adaptive released on 12.01.2024 by The Exelixis Lab.
 ```
-2. Run the adaptive tree search for the dataset from the Exercise 5 (`prim.phy` with partitioned model). Compare runtimes and likelihoods. Can you spot the differences in the log files?
+2. Run the adaptive tree search for the dataset from the Exercise 5 (`prim.phy` with partitioned model). Compare runtimes, likelihoods, and best-found ML tree topology. Can you spot the differences in the log files?
 
 ```
+raxml-ng-adaptive --adaptive --msa prim.phy --model prim2.part --prefix P1A
+```
+Adaptive:
+```
+Analysis options:
+  run mode: Adaptive ML tree search
 
+[00:00:00] Predicted difficulty: 0.00
+
+Starting ML tree search with 2 distinct starting trees
+
+Final LogLikelihood: -5673.844106
+
+Elapsed time: 1.635 seconds
 ```
 
-## Exercise 10: ParGenes
+Standard:
+```
+Analysis options:
+  run mode: ML tree search
+
+Starting ML tree search with 20 distinct starting trees
+
+Final LogLikelihood: -5673.760245
+
+Elapsed time: 8.618 seconds
+```
+
+RF distance:
+```
+raxml-ng-adaptive --rf P1.raxml.bestTree,P1A.raxml.bestTree
+
+Average absolute RF distance in this tree set: 0.000000
+Average relative RF distance in this tree set: 0.000000
+Number of unique topologies in this tree set: 1
+```
+
+3*. Run the adaptive tree search for `fusob.phy`. Compare the results with Excercise 1.4.
+
+## Exercise 10 : Bootstrapping revisited
+
+1. Infer bootstrap replicate trees:
+```
+raxml-ng --bootstrap --msa prim.phy --model GTR+G --prefix B1
+```
+2. Compute and map bootstrap support values to the best ML tree:
+```
+raxml-ng --support --tree S1.raxml.bestTree --bs-trees B1.raxml.bootstraps --prefix B2 
+```
+3. Open `B2.raxml.support` in the tree viewer of your choice.
+
+4*. Recompute support values using the transfer bootstrap algorithm (TBE). Did this change the support values? <br>
+HINT: you do NOT need to re-infer the bootstrap trees!
+
+## Exercise 11: ParGenes
 
 0. Check ParGenes options 
 ```
