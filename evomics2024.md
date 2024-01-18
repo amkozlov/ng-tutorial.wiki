@@ -366,6 +366,41 @@ Number of unique topologies in this tree set: 1
 ```
 
 3*. Run the adaptive tree search for `fusob.phy`. Compare the results with Excercise 1.4.
+```
+raxml-ng-adaptive --adaptive --msa fusob.phy --model GTR+G --prefix S2A
+```
+Adaptive:
+```
+Analysis options:
+  run mode: Adaptive ML tree search
+
+[00:00:00] Predicted difficulty: 0.37
+
+Starting ML tree search with 13 distinct starting trees
+
+Final LogLikelihood: -9974.668668
+
+Elapsed time: 7.681 seconds
+```
+Standard:
+```
+Analysis options:
+  run mode: ML tree search
+
+Starting ML tree search with 10 distinct starting trees
+
+Final LogLikelihood: -9974.663320
+
+Elapsed time: 7.531 seconds
+```
+RF distance:
+```
+raxml-ng-adaptive --rf S2.raxml.bestTree,S2A.raxml.bestTree
+
+Average absolute RF distance in this tree set: 0.000000
+Average relative RF distance in this tree set: 0.000000
+Number of unique topologies in this tree set: 1
+```
 
 ## Exercise 10 : Bootstrapping revisited
 
@@ -379,10 +414,10 @@ raxml-ng --support --tree S1.raxml.bestTree --bs-trees B1.raxml.bootstraps --pre
 ```
 3. Open `B2.raxml.support` in the tree viewer of your choice.
 
-4*. Recompute support values using the transfer bootstrap algorithm (TBE). Did this change the support values? <br>
+4*. Recompute support values using the Transfer Bootstrap Expectation (TBE) algorithm. Did this change the support values? <br>
 HINT: you do NOT need to re-infer the bootstrap trees!
 ```
-
+raxml-ng --support --tree S1.raxml.bestTree --bs-trees B1.raxml.bootstraps --bs-metric TBE --prefix B3
 ```
 
 ## Exercise 11: ParGenes
