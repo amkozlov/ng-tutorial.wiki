@@ -174,44 +174,7 @@ E_GTR.raxml.log:AIC score: 11927.117968 / AICc score: 11929.122576 / BIC score: 
 E_JCG.raxml.log:AIC score: 12588.957638 / AICc score: 12590.114210 / BIC score: 12694.561380
 E_JC.raxml.log:AIC score: 12890.404907 / AICc score: 12891.459701 / BIC score: 12991.208478
 ```
-
-## Exercise 4: Protein data and ModelTest-NG
-
-**1.** Check online help 
-```
-modeltest-ng --help
-```
-Important options are:
-- `-i ALIGNMENT`
-- `-d DATATYPE`, where `DATATYPE` is `nt` (default) or `aa`
-
-**2.** Run model selection for `prot21.fa` (protein alignment): 
-```
-modeltest-ng -i prot21.fa -d aa
-```
-**3.** Run tree inference with the best-scoring model determined by ModelTest-NG.
-
-**4.\*** Re-run ModelTest-NG including the `LG4M` and `LG4X` models which are not tested by default. 
-
-Results:
-```
-modeltest-ng -i prot21.fa -d aa
-
-Partition 1/1:
-                         Model         Score        Weight
-----------------------------------------------------------
-       BIC               LG+G4     6005.4633        0.5063
-       AIC             LG+I+G4     5893.6905        0.7923
-      AICc               LG+G4     5941.3678        0.5403
-```
-```
-raxml-ng --msa prot21.fa --model LG+G4 --prefix S6
-```
-```
-Final LogLikelihood: -2872.979205
-```
-
-## Exercise 5: Partitioned models
+## Exercise 4: Partitioned models
 
 Partitioned model is defined in a file, e.g. `--model prim2.part`.
 ```
@@ -249,7 +212,7 @@ Average relative RF distance in this tree set: 0.000000
 Number of unique topologies in this tree set: 1
 ```
 
-## Exercise 6: Constrained tree search
+## Exercise 5: Constrained tree search
 
 **1.** Establish a baseline: run regular (unconstrained) tree search on `prim.phy` with 100 random + 100 parsimony starting trees:
 
@@ -283,6 +246,43 @@ C0.raxml.log:Elapsed time: 23.629 seconds
 C1.raxml.log:Elapsed time: 17.553 seconds
 C2.raxml.log:Elapsed time: 17.987 seconds
 ```
+
+## Exercise 6: Protein data and ModelTest-NG
+
+**1.** Check online help 
+```
+modeltest-ng --help
+```
+Important options are:
+- `-i ALIGNMENT`
+- `-d DATATYPE`, where `DATATYPE` is `nt` (default) or `aa`
+
+**2.** Run model selection for `prot21.fa` (protein alignment): 
+```
+modeltest-ng -i prot21.fa -d aa
+```
+**3.** Run tree inference with the best-scoring model determined by ModelTest-NG.
+
+**4.\*** Re-run ModelTest-NG including the `LG4M` and `LG4X` models which are not tested by default. 
+
+Results:
+```
+modeltest-ng -i prot21.fa -d aa
+
+Partition 1/1:
+                         Model         Score        Weight
+----------------------------------------------------------
+       BIC               LG+G4     6005.4633        0.5063
+       AIC             LG+I+G4     5893.6905        0.7923
+      AICc               LG+G4     5941.3678        0.5403
+```
+```
+raxml-ng --msa prot21.fa --model LG+G4 --prefix S6
+```
+```
+Final LogLikelihood: -2872.979205
+```
+
 
 # Lab #2: Parallelization / Analyzing Large Datasets
 
@@ -357,7 +357,30 @@ NOTE:  You can use '--force perf_threads' to disable this check, but ONLY if you
 
 For more details on RAxML-NG parallelization, please read: https://github.com/amkozlov/raxml-ng/wiki/Parallelization
 
-## Exercise 9: Adaptive search
+## Exercise 9: Bootstrapping revisited
+
+**1.** Infer 100 bootstrap replicate trees in two batches of 50:
+```
+raxml-ng --bootstrap --msa prim.phy --model GTR+G --prefix BS1 --seed $RANDOM --bs-trees 50
+raxml-ng --bootstrap --msa prim.phy --model GTR+G --prefix BS2 --seed $RANDOM --bs-trees 50
+```
+**2.** Combine bootstrap trees froma all runs into a single file (HINT: use `cat`):
+```
+cat BS*.raxml.bootstraps > bstrees.txt
+```
+**3.** Compute and map bootstrap support values to the best ML tree (`S1.raxml.bestTree`):
+```
+raxml-ng --support --tree S1.raxml.bestTree --bs-trees bstrees.txt --prefix B2 
+```
+**4.** Open `<PREFIX>.raxml.support` in the tree viewer of your choice.
+
+**5.\*** Recompute support values using the Transfer Bootstrap Expectation (TBE) algorithm. Did this change the support values? <br>
+HINT: you do NOT need to re-infer the bootstrap trees!
+```
+raxml-ng --support --tree S1.raxml.bestTree --bs-trees bstrees.txt --bs-metric TBE --prefix B3
+```
+
+## Exercise 10: Adaptive search
 
 **1.** For this exercise, we will be using an experimental version of RAxML-NG. Please make sure that you specify the correct binary, `raxml-ng-adaptive`:
 ```
@@ -441,24 +464,6 @@ raxml-ng-adaptive --rf S2.raxml.bestTree,S2A.raxml.bestTree
 Average absolute RF distance in this tree set: 0.000000
 Average relative RF distance in this tree set: 0.000000
 Number of unique topologies in this tree set: 1
-```
-
-## Exercise 10 : Bootstrapping revisited
-
-**1.** Infer bootstrap replicate trees:
-```
-raxml-ng --bootstrap --msa prim.phy --model GTR+G --prefix B1
-```
-**2.** Compute and map bootstrap support values to the best ML tree:
-```
-raxml-ng --support --tree S1.raxml.bestTree --bs-trees B1.raxml.bootstraps --prefix B2 
-```
-**3.** Open `B2.raxml.support` in the tree viewer of your choice.
-
-**4.\*** Recompute support values using the Transfer Bootstrap Expectation (TBE) algorithm. Did this change the support values? <br>
-HINT: you do NOT need to re-infer the bootstrap trees!
-```
-raxml-ng --support --tree S1.raxml.bestTree --bs-trees B1.raxml.bootstraps --bs-metric TBE --prefix B3
 ```
 
 ## Exercise 11: ParGenes
