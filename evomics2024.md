@@ -92,7 +92,7 @@ Number of unique topologies in this tree set: 1
 ```
 **4.\*** Repeat steps 1, 2 and 3 for `fusob.phy`, using 5 random + 5 parsimony starting trees.
 ```
-raxml-ng --msa fusob.phy --model GTR+G --prefix S2
+raxml-ng --msa fusob.phy --model GTR+G --prefix S2  --tree pars{5},rand{5}
 ```
 ```
 grep "logLikelihood:" S2.raxml.log
