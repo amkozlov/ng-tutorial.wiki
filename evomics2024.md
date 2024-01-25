@@ -251,7 +251,7 @@ C2.raxml.log:Elapsed time: 17.987 seconds
 
 **1.** Check online help 
 ```
-modeltest-ng --help
+modeltest-ng-static --help
 ```
 Important options are:
 - `-i ALIGNMENT`
@@ -259,7 +259,7 @@ Important options are:
 
 **2.** Run model selection for `prot21.fa` (protein alignment): 
 ```
-modeltest-ng -i prot21.fa -d aa
+modeltest-ng-static -i prot21.fa -d aa
 ```
 **3.** Run tree inference with the best-scoring model determined by ModelTest-NG.
 
